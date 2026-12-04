@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Cuối kì I · Công nghệ 12 (Lâm nghiệp – Thủy sản)</title>
+  <meta name="description" content="Trang web ôn tập tương tác môn Công nghệ 12 (Lâm nghiệp – Thủy sản) cuối học kì I năm học 2026–2027, bám sát ma trận 28 câu (24 Nhiều lựa chọn + 4 Đúng–Sai).">
+  <meta property="og:title" content="Ôn tập Cuối kì I · Công nghệ 12 (Lâm nghiệp – Thủy sản)">
+  <meta property="og:description" content="Luyện tập theo bài, thi thử chuẩn ma trận 45 phút, tự động ôn câu sai và theo dõi tiến độ 16 đơn vị kiến thức.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%B2%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --surface-2: #edf5f3;
+      --text: #10242c;
+      --muted: #4b616b;
+      --border: #d4e3e0;
+      --forest: #057a55;
+      --forest-dark: #045f42;
+      --forest-soft: #e6f6ef;
+      --ocean: #0277bd;
+      --ocean-dark: #01579b;
+      --ocean-soft: #e6f4fb;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --violet: #6d28d9;
+      --violet-soft: #f3e8ff;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --shadow: 0 6px 20px rgba(16, 36, 44, 0.07);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c171d;
+      --surface: #13232c;
+      --surface-2: #1b313d;
+      --text: #eef6f8;
+      --muted: #a6bdc8;
+      --border: #274250;
+      --forest: #10b981;
+      --forest-dark: #059669;
+      --forest-soft: #0d332a;
+      --ocean: #38bdf8;
+      --ocean-dark: #0284c7;
+      --ocean-soft: #0e2e42;
+      --amber: #fbbf24;
+      --amber-soft: #3b2a0c;
+      --violet: #a78bfa;
+      --violet-soft: #2a1d47;
+      --danger: #fb7185;
+      --danger-soft: #3f1420;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      min-height: 44px;
+    }
+    .brand:hover { background: var(--surface-2); }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--forest), var(--ocean));
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--border); }
+    .icon-btn:active { transform: scale(0.97); }
+
+    /* Main Container */
+    main {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 42%, #0369a1 100%);
+      color: #ffffff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.96rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+    .hero-stat span {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    /* Profile Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1.6fr 0.8fr auto; align-items: end; }
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--ocean);
+      outline-offset: 1px;
+      border-color: var(--ocean);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--forest); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--forest-dark); }
+    .btn-ocean { background: var(--ocean); color: #ffffff; }
+    .btn-ocean:hover:not(:disabled) { background: var(--ocean-dark); }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.88rem; }
+
+    .home-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; position: relative; }
+    .home-actions .btn { background: white; color: #075340; }
+    .home-actions #cardExam { background: #e0f2fe; color: #075985; }
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .menu-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text);
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .menu-card:hover { transform: translateY(-2px); border-color: var(--ocean); }
+    .menu-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .menu-emoji {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+    .menu-card h2 { margin: 0; font-size: 1.12rem; }
+    .menu-card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill-forest { background: var(--forest-soft); color: var(--forest); }
+    .pill-ocean { background: var(--ocean-soft); color: var(--ocean); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-violet { background: var(--violet-soft); color: var(--violet); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Filters */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 840px) {
+      .filter-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--forest), var(--ocean));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question UI */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .q-context {
+      background: var(--surface-2);
+      border-left: 4px solid var(--ocean);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--ocean); background: var(--ocean-soft); }
+    .opt-btn.selected { border-color: var(--ocean); background: var(--ocean-soft); font-weight: 600; }
+    .opt-btn.correct { border-color: var(--forest); background: var(--forest-soft); }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .opt-btn.selected .opt-badge { background: var(--ocean); color: #fff; }
+    .opt-btn.correct .opt-badge { background: var(--forest); color: #fff; }
+    .opt-btn.wrong .opt-badge { background: var(--danger); color: #fff; }
+
+    /* True/False Rows */
+    .tf-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .tf-item.tf-correct { border-color: var(--forest); background: var(--forest-soft); }
+    .tf-item.tf-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .tf-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .tf-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .tf-text { flex: 1; font-size: 0.98rem; }
+    .tf-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-choice {
+      min-width: 82px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tf-choice.active-true { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .tf-choice.active-false { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Feedback Box */
+    .feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+    }
+    .feedback.ok { background: var(--forest-soft); border-color: var(--forest); }
+    .feedback.err { background: var(--danger-soft); border-color: var(--danger); }
+    .feedback.hint { background: var(--amber-soft); border-color: var(--amber); }
+    .feedback-head { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .feedback p { margin: 4px 0; font-size: 0.95rem; }
+
+    /* Exam Header & Navigator */
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+    .timer-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: var(--ocean-soft);
+      color: var(--ocean);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warn { background: var(--danger-soft); color: var(--danger); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .nav-cell {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-cell.current { border-color: var(--ocean); box-shadow: 0 0 0 2px var(--ocean-soft); }
+    .nav-cell.answered { background: var(--forest-soft); border-color: var(--forest); color: var(--forest); }
+    .nav-cell.flagged::after {
+      content: "🚩";
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      font-size: 0.7rem;
+    }
+
+    /* Charts */
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .bar-val { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Score Summary */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .score-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .score-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .score-box strong { display: block; font-size: 1.45rem; color: var(--forest); }
+    .score-box span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Resume Banner */
+    .banner-warn {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-2); font-weight: 700; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 20, 28, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .modal-box h3 { margin: 0 0 8px; }
+    .modal-box p { margin: 0 0 16px; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f2936;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer .foot-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--ocean);
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px;
+    }
+
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-8 { margin-bottom: 8px; }
+    .text-muted { color: var(--muted); font-size: 0.92rem; }
+    .hidden { display: none !important; }
+    .font-lg { font-size: 18px; }
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--forest-soft), var(--ocean-soft));
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .score-ring {
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .score-ring svg { width: 108px; height: 108px; transform: rotate(-90deg); }
+    .score-ring-val {
+      position: absolute;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .score-ring-val strong { display: block; font-size: 1.55rem; color: var(--text); }
+    .score-ring-val span { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      border: 1px solid var(--border);
+    }
+    .seg-tab {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .kbd-hint { font-size: 0.78rem; color: var(--muted); }
+    @media (max-width: 480px) {
+      .hide-xs { display: none; }
+      .btn-sm { min-height: 44px; }
+    }
+
+    /* Print */
+    @media print {
+      .topbar, footer, .no-print, .btn, .icon-btn { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btnHomeLogo" aria-label="Về màn hình chính">
+        <span class="brand-icon" aria-hidden="true">🌲</span>
+        <span>
+          <span class="brand-title">Ôn tập Công nghệ 12</span><br>
+          <span class="brand-sub">Lâm nghiệp – Thủy sản · Cuối kì I</span>
+        </span>
+      </button>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnHomeTop" aria-label="Trang chủ">🏠 <span class="hide-xs">Trang chủ</span></button>
+        <button type="button" class="icon-btn" id="btnFontSize" aria-label="Tăng hoặc giảm cỡ chữ">A+</button>
+        <button type="button" class="icon-btn" id="btnTheme" aria-label="Chuyển chế độ sáng tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer>
+    <div class="foot-inner" id="footerInfo"></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modalCancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="modalConfirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================================
+       0. CẤU HÌNH CHUNG (Giáo viên chỉ cần sửa các thông tin trong CONFIG)
+       ========================================================================= */
+    const CONFIG = {
+      TEN_BAI_ON: "Ôn tập Cuối học kì I · Công nghệ 12 (Lâm nghiệp – Thủy sản)",
+      NAM_HOC: "2026–2027",
+      GIAO_VIEN: "Tổ Công nghệ 12",
+      TRUONG: "Trường THPT Đốc Binh Kiều – Cai Lậy",
+      BO_SGK: "Kết nối tri thức với cuộc sống",
+      DIA_PHUONG: "Đồng Tháp – khu vực Cai Lậy, Đồng bằng sông Cửu Long",
+      THOI_GIAN_PHUT: 45,
+      NGUON_MA_TRAN: "Ma trận đề kiểm tra cuối kì I, kèm Công văn số 471/SGDĐT-GDPT",
+      CHAM_DUNG_SAI: "bac-thang", // "bac-thang" (0.10/0.25/0.50/1.00) hoặc "tung-y" (0.25 mỗi ý)
+      GITHUB_USER: "vvbhaidocbinhkieucailay-lang",
+      GITHUB_REPO: "on-tap-cong-nghe-12",
+      GOOGLE_FORM_URL: "" // (Tùy chọn) Dán link Google Form nộp điểm của giáo viên
+    };
+
+    /* =========================================================================
+       DANH MỤC 5 CHƯƠNG & 16 ĐƠN VỊ KIẾN THỨC (Nguồn sự thật theo Ma trận)
+       ========================================================================= */
+    const CHAPTERS = [
+      { id: 1, ten: "Chương 1. Giới thiệu chung về lâm nghiệp", emoji: "🌲" },
+      { id: 2, ten: "Chương 2. Trồng và chăm sóc rừng", emoji: "🌱" },
+      { id: 3, ten: "Chương 3. Bảo vệ và khai thác rừng bền vững", emoji: "🛡️" },
+      { id: 4, ten: "Chương 4. Giới thiệu chung về thủy sản", emoji: "🐟" },
+      { id: 5, ten: "Chương 5. Môi trường nuôi thủy sản", emoji: "🌊" }
+    ];
+
+    const UNITS = {
+      "1.1": { chuong: 1, ten: "Vai trò, triển vọng của lâm nghiệp" },
+      "1.2": { chuong: 1, ten: "Suy thoái tài nguyên rừng và biện pháp khắc phục" },
+      "1.3": { chuong: 1, ten: "Đặc trưng cơ bản của sản xuất lâm nghiệp và yêu cầu với người lao động" },
+      "2.1": { chuong: 2, ten: "Vai trò, nhiệm vụ của việc trồng và chăm sóc rừng" },
+      "2.2": { chuong: 2, ten: "Quy luật sinh trưởng, phát triển của cây rừng" },
+      "2.3": { chuong: 2, ten: "Thời vụ, kĩ thuật trồng, chăm sóc rừng" },
+      "3.1": { chuong: 3, ten: "Ý nghĩa, nhiệm vụ của bảo vệ và khai thác tài nguyên rừng bền vững" },
+      "3.2": { chuong: 3, ten: "Một số biện pháp bảo vệ và khai thác tài nguyên rừng phổ biến" },
+      "4.1": { chuong: 4, ten: "Vai trò và triển vọng của thủy sản trong bối cảnh CMCN 4.0" },
+      "4.2": { chuong: 4, ten: "Phân loại các nhóm thủy sản theo nguồn gốc và đặc tính sinh vật học" },
+      "4.3": { chuong: 4, ten: "Một số phương thức nuôi thủy sản phổ biến" },
+      "4.4": { chuong: 4, ten: "Xu hướng phát triển của thủy sản ở Việt Nam và trên thế giới" },
+      "4.5": { chuong: 4, ten: "Yêu cầu cơ bản với người lao động trong lĩnh vực thủy sản" },
+      "5.1": { chuong: 5, ten: "Tìm hiểu về môi trường nuôi thủy sản" },
+      "5.2": { chuong: 5, ten: "Một số biện pháp xử lí môi trường nuôi thủy sản" },
+      "5.3": { chuong: 5, ten: "Các biện pháp quản lí môi trường nuôi thủy sản" }
+    };
+
+    const MATRIX_PART1 = [
+      { slot: "C1",  bai: "1.1", mucDo: "Biet" },
+      { slot: "C2",  bai: "1.2", mucDo: "Biet" },
+      { slot: "C3",  bai: "1.3", mucDo: "Biet" },
+      { slot: "C4",  bai: "2.1", mucDo: "Biet" },
+      { slot: "C5",  bai: "2.1", mucDo: "Hieu" },
+      { slot: "C6",  bai: "2.2", mucDo: "Biet" },
+      { slot: "C7",  bai: "2.2", mucDo: "Hieu" },
+      { slot: "C8",  bai: "2.2", mucDo: "VanDung" },
+      { slot: "C9",  bai: "2.3", mucDo: "Hieu" },
+      { slot: "C10", bai: "3.1", mucDo: "Biet" },
+      { slot: "C11", bai: "4.2", mucDo: "Biet" },
+      { slot: "C12", bai: "4.2", mucDo: "Hieu" },
+      { slot: "C13", bai: "4.2", mucDo: "Hieu" },
+      { slot: "C14", bai: "4.2", mucDo: "VanDung" },
+      { slot: "C15", bai: "4.3", mucDo: "Biet" },
+      { slot: "C16", bai: "4.3", mucDo: "Hieu" },
+      { slot: "C17", bai: "4.4", mucDo: "Biet" },
+      { slot: "C18", bai: "4.5", mucDo: "Biet" },
+      { slot: "C19", bai: "5.1", mucDo: "Biet" },
+      { slot: "C20", bai: "5.1", mucDo: "Biet" },
+      { slot: "C21", bai: "5.1", mucDo: "Hieu" },
+      { slot: "C22", bai: "5.1", mucDo: "Hieu" },
+      { slot: "C23", bai: "5.1", mucDo: "VanDung" },
+      { slot: "C24", bai: "5.1", mucDo: "VanDung" }
+    ];
+
+    const MATRIX_PART2 = [
+      { slot: "DS1", bai: "3.2", yMucDo: ["Biet", "Hieu", "VanDung", "VanDung"] },
+      { slot: "DS2", bai: "4.1", yMucDo: ["Biet", "Hieu", "VanDung", "VanDung"] },
+      { slot: "DS3", bai: "5.2", yMucDo: ["Biet", "Hieu", "VanDung", "VanDung"] },
+      { slot: "DS4", bai: "5.3", yMucDo: ["Biet", "Hieu", "VanDung", "VanDung"] }
+    ];
+
+    const LEVEL_LABELS = { Biet: "Biết", Hieu: "Hiểu", VanDung: "Vận dụng" };
+
+    /* =========================================================================
+       NGÂN HÀNG CÂU HỎI (28 câu chuẩn ma trận: 24 Phần I + 4 Phần II)
+       Giáo viên có thể thêm biến thể mới (-v2, -v3...) vào cuối mảng này
+       với cùng "slot" để hệ thống tự bốc ngẫu nhiên khi thi thử.
+       ========================================================================= */
+    const QUESTION_BANK = [
+      /* -------------------- PHẦN I: 24 CÂU NHIỀU LỰA CHỌN -------------------- */
+      {
+        id: "C1-v1", slot: "C1", phan: 1, chuong: 1, bai: "1.1", mucDo: "Biet",
+        yccd: "Trình bày vai trò của lâm nghiệp đối với đời sống con người, môi trường và nền kinh tế",
+        cauHoi: "Vai trò nào sau đây của lâm nghiệp thể hiện trực tiếp chức năng bảo vệ môi trường sinh thái?",
+        dapAn: [
+          "Cung cấp gỗ nguyên liệu cho sản xuất đồ nội thất và xây dựng.",
+          "Tạo việc làm, tăng thu nhập ổn định cho người dân vùng nông thôn.",
+          "Chống xói mòn đất, điều hòa nguồn nước và hấp thụ khí carbon dioxide.",
+          "Cung cấp lâm sản ngoài gỗ phục vụ xuất khẩu và chế biến dược liệu."
+        ],
+        dung: 2,
+        giaiThich: "Rừng giữ đất, điều hòa dòng chảy và hấp thụ CO₂ là vai trò sinh thái – môi trường trực tiếp. Các phương án còn lại thuộc nhóm vai trò kinh tế và xã hội của lâm nghiệp.",
+        goiY: "Hãy tách biệt vai trò bảo vệ tự nhiên với vai trò tạo thu nhập, hàng hóa.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C2-v1", slot: "C2", phan: 1, chuong: 1, bai: "1.2", mucDo: "Biet",
+        yccd: "Nêu các nguyên nhân chủ yếu làm suy thoái tài nguyên rừng",
+        cauHoi: "Nguyên nhân chủ yếu dẫn đến suy thoái tài nguyên rừng ở nước ta hiện nay là gì?",
+        dapAn: [
+          "Khai thác gỗ trái phép, chuyển đổi mục đích sử dụng đất rừng và cháy rừng.",
+          "Thực hiện trồng dặm cây con ở những khoảng trống có tỉ lệ sống thấp.",
+          "Tiến hành tỉa thưa cây rừng theo đúng mật độ kĩ thuật khi cây đã khép tán.",
+          "Áp dụng biện pháp khoanh nuôi xúc tiến tái sinh rừng tự nhiên tại địa phương."
+        ],
+        dung: 0,
+        giaiThich: "Khai thác trái phép, phá rừng chuyển đổi đất nông nghiệp/xây dựng và cháy rừng là các nguyên nhân hàng đầu làm mất và suy thoái rừng. Ba phương án còn lại là biện pháp phục hồi và chăm sóc rừng.",
+        goiY: "Tìm nhóm hoạt động gây mất diện tích và giảm chất lượng rừng.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C3-v1", slot: "C3", phan: 1, chuong: 1, bai: "1.3", mucDo: "Biet",
+        yccd: "Nêu những đặc trưng cơ bản của sản xuất lâm nghiệp",
+        cauHoi: "Đặc trưng cơ bản nào sau đây phản ánh đúng bản chất của sản xuất lâm nghiệp?",
+        dapAn: [
+          "Chu kì sản xuất ngắn, thu hoạch liên tục nhiều vụ trong cùng một năm.",
+          "Chu kì kinh doanh dài, địa bàn rộng lớn và mang tính thời vụ rõ rệt.",
+          "Chủ yếu diễn ra trong nhà xưởng khép kín, không chịu tác động thời tiết.",
+          "Tập trung tại khu vực đô thị có hạ tầng giao thông đồng bộ, bằng phẳng."
+        ],
+        dung: 1,
+        giaiThich: "Cây rừng sinh trưởng qua nhiều năm nên chu kì sản xuất dài, phân bố trên địa bàn rộng, địa hình phức tạp và phụ thuộc mạnh vào mùa vụ. Các phương án khác trái ngược với thực tế sản xuất lâm nghiệp.",
+        goiY: "Nhớ 3 từ khóa: chu kì dài, địa bàn rộng, tính thời vụ.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C4-v1", slot: "C4", phan: 1, chuong: 2, bai: "2.1", mucDo: "Biet",
+        yccd: "Trình bày vai trò và nhiệm vụ của trồng rừng",
+        cauHoi: "Nhiệm vụ chủ yếu của việc trồng rừng phòng hộ đầu nguồn là gì?",
+        dapAn: [
+          "Tạo vùng chuyên canh khai thác trắng gỗ lớn phục vụ xuất khẩu nhanh.",
+          "Chuyển đổi đất rừng tự nhiên sang sản xuất cây lương thực ngắn ngày.",
+          "Mở rộng diện tích đồng cỏ phục vụ chăn nuôi gia súc quy mô công nghiệp.",
+          "Bảo vệ nguồn nước, bảo vệ đất, chống xói mòn và hạn chế thiên tai."
+        ],
+        dung: 3,
+        giaiThich: "Rừng phòng hộ đầu nguồn có nhiệm vụ trọng tâm là giữ đất, điều tiết dòng chảy, hạn chế lũ quét và sạt lở. Rừng phòng hộ không nhằm mục đích khai thác trắng hay chuyển đổi đất trồng trọt.",
+        goiY: "Tên gọi “phòng hộ” gắn với chức năng che chắn và bảo vệ thiên nhiên.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C5-v1", slot: "C5", phan: 1, chuong: 2, bai: "2.1", mucDo: "Hieu",
+        yccd: "Giải thích vai trò, nhiệm vụ của trồng rừng/chăm sóc rừng; phân tích mối quan hệ giữa trồng và chăm sóc rừng",
+        cauHoi: "Vì sao sau khi trồng rừng mới cần kết hợp chặt chẽ các biện pháp chăm sóc rừng trong những năm đầu?",
+        dapAn: [
+          "Giúp loại bỏ hoàn toàn nhu cầu chọn giống tốt và làm đất trước khi trồng.",
+          "Giảm cạnh tranh ánh sáng, nước, dinh dưỡng giúp cây con đạt tỉ lệ sống cao.",
+          "Làm cây rừng ngừng phát triển tán lá để tập trung thu hoạch gỗ ngay năm đầu.",
+          "Thay thế hoàn toàn vai trò của rừng tự nhiên trong bảo tồn nguồn gene."
+        ],
+        dung: 1,
+        giaiThich: "Trồng rừng tạo tiền đề mật độ ban đầu, còn chăm sóc (làm cỏ, vun xới, tưới, dặm) giúp cây non vượt qua cạnh tranh của cỏ dại, nâng tỉ lệ sống và sinh trưởng đồng đều.",
+        goiY: "Cây rừng mới trồng còn yếu, dễ bị cỏ dại chèn ép nếu không chăm sóc.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C6-v1", slot: "C6", phan: 1, chuong: 2, bai: "2.2", mucDo: "Biet",
+        yccd: "Trình bày các giai đoạn sinh trưởng của cây rừng",
+        cauHoi: "Theo quy luật sinh trưởng, cây rừng trải qua các giai đoạn chính theo trình tự nào?",
+        dapAn: [
+          "Giai đoạn non → Giai đoạn sào → Giai đoạn thành thục → Giai đoạn già cỗi.",
+          "Giai đoạn già cỗi → Giai đoạn thành thục → Giai đoạn sào → Giai đoạn non.",
+          "Giai đoạn thành thục → Giai đoạn non → Giai đoạn già cỗi → Giai đoạn sào.",
+          "Giai đoạn nảy mầm → Giai đoạn thu hoạch → Giai đoạn non → Giai đoạn sào."
+        ],
+        dung: 0,
+        giaiThich: "Chu kì sinh trưởng cơ bản của cây rừng đi từ giai đoạn non, chuyển sang giai đoạn sào (tăng trưởng chiều cao mạnh), rồi giai đoạn thành thục (ra hoa kết quả ổn định) và cuối cùng là giai đoạn già cỗi.",
+        goiY: "Sắp xếp từ lúc cây mới trồng cho tới khi cây già yếu.",
+        canXacMinh: true, ghiChuGV: "Cần đối chiếu tên gọi chi tiết các giai đoạn (non, sào, trung niên/thành thục, già cỗi) theo đúng mục 2.2 SGK Kết nối tri thức."
+      },
+      {
+        id: "C7-v1", slot: "C7", phan: 1, chuong: 2, bai: "2.2", mucDo: "Hieu",
+        yccd: "Phân tích các giai đoạn sinh trưởng của cây rừng",
+        cauHoi: "Vì sao ở giai đoạn non, người trồng rừng phải tập trung làm cỏ, vun xới và bảo vệ cây kĩ nhất?",
+        dapAn: [
+          "Cây đã đạt năng suất gỗ tối đa nên cần chăm sóc để khai thác ngay.",
+          "Tán cây đã khép kín hoàn toàn, che phủ toàn bộ tầng cỏ dại dưới đất.",
+          "Bộ rễ và thân cây còn yếu, sức chống chịu kém nhưng phản ứng tốt với chăm sóc.",
+          "Cây đã ngừng tăng trưởng chiều cao và bắt đầu bước vào thời kì suy thoái."
+        ],
+        dung: 2,
+        giaiThich: "Ở giai đoạn non, cây rừng dễ bị tổn thương bởi cỏ dại, sâu bệnh và thời tiết bất lợi; chăm sóc đúng lúc giúp cây nhanh bén rễ, vượt tầng cỏ và tạo đà sinh trưởng cho các giai đoạn sau.",
+        goiY: "So sánh sức chống chịu của cây con với cây trưởng thành.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C8-v1", slot: "C8", phan: 1, chuong: 2, bai: "2.2", mucDo: "VanDung",
+        yccd: "Vận dụng quy luật sinh trưởng, phát triển của cây rừng vào thực tiễn trồng, chăm sóc và bảo vệ rừng ở địa phương",
+        cauHoi: "Một hộ dân ở vùng Đồng Tháp Mười quản lí lô rừng tràm đã có một số cây già cỗi, sâu bệnh nặng, trong khi các cây xung quanh vẫn đang thành thục khỏe mạnh. Biện pháp xử lí hợp lí nhất là gì?",
+        dapAn: [
+          "Khai thác trắng toàn bộ lô rừng tràm trong một đợt để dễ trồng lại từ đầu.",
+          "Giữ nguyên các cây già cỗi bị sâu bệnh để làm nguồn hạt giống cho vụ sau.",
+          "Chặt bỏ các cây khỏe mạnh xung quanh nhằm nhường không gian cho cây già cỗi.",
+          "Chặt vệ sinh, khai thác chọn những cây già cỗi sâu bệnh và giữ lại cây khỏe."
+        ],
+        dung: 3,
+        giaiThich: "Cây già cỗi có sức đề kháng suy giảm, dễ thành ổ sâu bệnh lây lan; chặt vệ sinh chọn lọc vừa tận thu gỗ, vừa tạo không gian ánh sáng cho quần thể cây khỏe tiếp tục phát triển.",
+        goiY: "Áp dụng hiểu biết về giai đoạn già cỗi để bảo vệ cả lô rừng.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C9-v1", slot: "C9", phan: 1, chuong: 2, bai: "2.3", mucDo: "Hieu",
+        yccd: "Tóm tắt yêu cầu kĩ thuật của các biện pháp chăm sóc rừng",
+        cauHoi: "Trong kĩ thuật chăm sóc rừng trồng, mục đích chính của việc tỉa cành hợp lí vào đầu mùa khô là gì?",
+        dapAn: [
+          "Giúp vết cắt nhanh liền sẹo, giảm mắt chết trên thân gỗ và tăng phẩm chất gỗ.",
+          "Thay thế hoàn toàn bước làm cỏ và bón phân thúc cho rừng mới trồng.",
+          "Làm giảm nhanh số lượng cây trên đơn vị diện tích thay cho biện pháp tỉa thưa.",
+          "Kích thích cây ra thật nhiều cành nhánh thấp sát mặt đất để giữ ẩm."
+        ],
+        dung: 0,
+        giaiThich: "Tỉa cành khô, cành sâu bệnh ở phần tán dưới vào thời điểm khô ráo giúp hạn chế nấm bệnh xâm nhập vết cắt, mau liền sẹo, giảm mắt chết và nâng cao chất lượng thân gỗ.",
+        goiY: "Liên hệ giữa vết cắt cành trong thời tiết khô ráo với chất lượng thân gỗ.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C10-v1", slot: "C10", phan: 1, chuong: 3, bai: "3.1", mucDo: "Biet",
+        yccd: "Trình bày ý nghĩa của việc bảo vệ và khai thác tài nguyên rừng bền vững",
+        cauHoi: "Ý nghĩa cốt lõi của việc bảo vệ và khai thác tài nguyên rừng bền vững là gì?",
+        dapAn: [
+          "Cấm tuyệt đối mọi hoạt động trồng rừng sản xuất và sử dụng lâm sản.",
+          "Duy trì đa dạng sinh học, bảo tồn nguồn gene và đáp ứng nhu cầu lâu dài.",
+          "Tối đa hóa sản lượng gỗ khai thác trong ngắn hạn bất chấp khả năng tái sinh.",
+          "Thay thế toàn bộ rừng tự nhiên đa loài bằng rừng thuần loài lấy gỗ nhanh."
+        ],
+        dung: 1,
+        giaiThich: "Phát triển lâm nghiệp bền vững kết hợp hài hòa giữa bảo tồn hệ sinh thái, đa dạng sinh học với khai thác hợp lí để rừng luôn có khả năng tái tạo cho thế hệ tương lai.",
+        goiY: "Từ khóa “bền vững” luôn cân bằng giữa bảo vệ sinh thái và sử dụng lâu dài.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C11-v1", slot: "C11", phan: 1, chuong: 4, bai: "4.2", mucDo: "Biet",
+        yccd: "Nêu cách phân loại thủy sản theo đặc tính sinh vật học",
+        cauHoi: "Dựa vào đặc điểm cấu tạo (đặc tính sinh vật học), động vật thủy sản thường được chia thành những nhóm phổ biến nào?",
+        dapAn: [
+          "Nhóm bản địa, nhóm nhập nội và nhóm lai tạo nhân tạo.",
+          "Nhóm nuôi quảng canh, nhóm bán thâm canh và nhóm nuôi thâm canh.",
+          "Nhóm cá, nhóm giáp xác, nhóm thân mềm và nhóm bò sát – lưỡng cư.",
+          "Nhóm xuất khẩu tươi sống, nhóm chế biến đông lạnh và nhóm làm thức ăn."
+        ],
+        dung: 2,
+        giaiThich: "Phân loại theo cấu tạo (đặc tính sinh vật học) chia thủy sản thành nhóm cá, nhóm giáp xác (tôm, cua), nhóm thân mềm (nghêu, sò, mực) và nhóm bò sát – lưỡng cư. Bản địa/nhập nội thuộc phân loại theo nguồn gốc.",
+        goiY: "Phân biệt tiêu chí “cấu tạo cơ thể” với “nguồn gốc xuất xứ” và “phương thức nuôi”.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C12-v1", slot: "C12", phan: 1, chuong: 4, bai: "4.2", mucDo: "Hieu",
+        yccd: "Phân loại các loại thủy sản theo nguồn gốc",
+        cauHoi: "Vì sao cá diếc và cá hồi vân đều sống trong môi trường nước ngọt nhưng được xếp vào hai nhóm nguồn gốc khác nhau?",
+        dapAn: [
+          "Do một loài được nuôi trong ao đất còn loài kia chỉ nuôi trong bể xi măng.",
+          "Do phân loại theo nguồn gốc dựa vào xuất xứ bản địa hay nhập nội, không dựa vào độ mặn.",
+          "Do cá diếc thuộc nhóm thân mềm còn cá hồi vân thuộc nhóm giáp xác nước ngọt.",
+          "Do tiêu chí nguồn gốc chỉ căn cứ vào kích thước cá thể khi đạt tuổi trưởng thành."
+        ],
+        dung: 1,
+        giaiThich: "Cá diếc phân bố tự nhiên tại Việt Nam (thủy sản bản địa), còn cá hồi vân được du nhập từ nước ngoài (thủy sản nhập nội). Độ mặn là tiêu chí môi trường sống, không phải tiêu chí nguồn gốc.",
+        goiY: "Nhớ lại cặp khái niệm “bản địa” và “nhập nội”.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C13-v1", slot: "C13", phan: 1, chuong: 4, bai: "4.2", mucDo: "Hieu",
+        yccd: "Phân loại các loại thủy sản theo đặc tính sinh vật học",
+        cauHoi: "Dựa vào đặc điểm cấu tạo cơ thể, cặp đối tượng thủy sản nào sau đây thuộc cùng nhóm giáp xác?",
+        dapAn: [
+          "Tôm thẻ chân trắng và cua biển.",
+          "Cá tra và nghêu Bến Tre.",
+          "Sò huyết và mực ống.",
+          "Cá rô phi và ốc bươu đen."
+        ],
+        dung: 0,
+        giaiThich: "Tôm thẻ chân trắng và cua biển đều là động vật chân khớp có lớp vỏ giáp che chở bên ngoài nên thuộc nhóm giáp xác. Nghêu, sò huyết, mực ống, ốc thuộc nhóm thân mềm; cá tra, cá rô phi thuộc nhóm cá.",
+        goiY: "Nhóm giáp xác là động vật chân khớp có lớp vỏ giáp bảo vệ.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C14-v1", slot: "C14", phan: 1, chuong: 4, bai: "4.2", mucDo: "VanDung",
+        yccd: "Phân loại các loại thủy sản của địa phương vào các nhóm phù hợp theo nguồn gốc và đặc tính sinh vật học",
+        cauHoi: "Một cơ sở nuôi thủy sản tại vùng Đồng bằng sông Cửu Long có các đối tượng: cá tra, tôm càng xanh, ốc bươu đen và cá tầm nhập nội. Nhận định phân loại nào sau đây đúng?",
+        dapAn: [
+          "Nhóm giáp xác gồm tôm càng xanh và ốc bươu đen; nhóm nhập nội gồm cá tra.",
+          "Nhóm thân mềm gồm cá tra và ốc bươu đen; nhóm bản địa gồm cá tầm.",
+          "Nhóm thân mềm gồm ốc bươu đen; nhóm giáp xác gồm tôm càng xanh; nhóm nhập nội gồm cá tầm.",
+          "Cả bốn loài đều thuộc nhóm thủy sản nước mặn và có cùng nguồn gốc nhập nội."
+        ],
+        dung: 2,
+        giaiThich: "Ốc bươu đen thuộc nhóm thân mềm; tôm càng xanh thuộc nhóm giáp xác; cá tra và cá tầm thuộc nhóm cá, trong đó cá tầm là loài nhập nội còn cá tra là loài bản địa vùng ĐBSCL.",
+        goiY: "Xếp từng loài vào đúng 2 trục: Cấu tạo (cá/giáp xác/thân mềm) và Nguồn gốc (bản địa/nhập nội).",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C15-v1", slot: "C15", phan: 1, chuong: 4, bai: "4.3", mucDo: "Biet",
+        yccd: "Nêu đặc điểm của một số phương thức nuôi thủy sản phổ biến ở nước ta",
+        cauHoi: "Đặc điểm nổi bật của phương thức nuôi thủy sản quảng canh là gì?",
+        dapAn: [
+          "Mật độ thả giống rất cao, sử dụng hoàn toàn thức ăn công nghiệp viên nổi.",
+          "Chủ động kiểm soát toàn bộ chỉ tiêu môi trường bằng hệ thống cảm biến IoT.",
+          "Đầu tư cơ sở vật chất lớn và bổ sung đồng thời thức ăn tự nhiên lẫn nhân tạo.",
+          "Phụ thuộc hoàn toàn vào nguồn con giống, thức ăn tự nhiên và điều kiện môi trường."
+        ],
+        dung: 3,
+        giaiThich: "Nuôi quảng canh thả mật độ rất thấp, ít đầu tư, con giống và thức ăn hoàn toàn dựa vào tự nhiên nên năng suất thấp. Các đặc điểm còn lại thuộc nuôi bán thâm canh và thâm canh.",
+        goiY: "Quảng canh là hình thức nuôi đơn giản nhất, dựa vào tự nhiên.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C16-v1", slot: "C16", phan: 1, chuong: 4, bai: "4.3", mucDo: "Hieu",
+        yccd: "Phân tích ưu và nhược điểm của một số phương thức nuôi thủy sản phổ biến",
+        cauHoi: "Vì sao nuôi thủy sản thâm canh cho năng suất rất cao nhưng lại tiềm ẩn rủi ro lớn về dịch bệnh và môi trường nếu quản lí chưa tốt?",
+        dapAn: [
+          "Vì mật độ thả nuôi lớn và lượng thức ăn công nghiệp nhiều dễ làm thiếu oxygen, tích tụ chất thải hữu cơ.",
+          "Vì ao nuôi thâm canh không sử dụng thức ăn công nghiệp nên thủy sản dễ bị suy dinh dưỡng.",
+          "Vì mật độ thả nuôi quá thưa khiến thủy sản khó tìm được thức ăn và chậm lớn.",
+          "Vì nuôi thâm canh hoàn toàn không có sự can thiệp kĩ thuật của người nuôi."
+        ],
+        dung: 0,
+        giaiThich: "Mật độ dày và lượng thức ăn lớn tạo ra nhiều chất thải hữu cơ, làm tăng nhu cầu tiêu thụ oxygen hòa tan và dễ phát sinh khí độc, mầm bệnh nếu không quản lí chặt chẽ.",
+        goiY: "Liên hệ mật độ thả dày + thức ăn nhiều với chất lượng nước ao.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C17-v1", slot: "C17", phan: 1, chuong: 4, bai: "4.4", mucDo: "Biet",
+        yccd: "Nêu xu hướng phát triển của thủy sản ở Việt Nam",
+        cauHoi: "Xu hướng phát triển bền vững của ngành thủy sản Việt Nam hiện nay là gì?",
+        dapAn: [
+          "Tăng tối đa khai thác tận diệt ven bờ và giảm dần diện tích nuôi trồng.",
+          "Phát triển nuôi trồng công nghệ cao, tuần hoàn, đạt chuẩn VietGAP/GlobalGAP và bảo vệ nguồn lợi.",
+          "Bỏ qua truy xuất nguồn gốc để hạ giá thành sản phẩm xuất khẩu.",
+          "Chuyển toàn bộ vùng nuôi công nghệ cao về hình thức quảng canh truyền thống."
+        ],
+        dung: 1,
+        giaiThich: "Ngành thủy sản Việt Nam hướng tới tăng tỉ trọng nuôi trồng, ứng dụng công nghệ cao (CNSH, IoT, hệ thống tuần hoàn), áp dụng tiêu chuẩn an toàn (VietGAP, GlobalGAP) gắn với bảo vệ nguồn lợi tự nhiên.",
+        goiY: "Tìm phương án gắn với công nghệ cao, tiêu chuẩn sạch và bảo vệ nguồn lợi.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C18-v1", slot: "C18", phan: 1, chuong: 4, bai: "4.5", mucDo: "Biet",
+        yccd: "Nêu những yêu cầu cơ bản với người lao động của một số ngành nghề phổ biến trong thủy sản",
+        cauHoi: "Nhóm phẩm chất và năng lực nào sau đây là yêu cầu cơ bản đối với người lao động trong lĩnh vực thủy sản?",
+        dapAn: [
+          "Có năng khiếu hội họa, âm nhạc nhưng không cần am hiểu đặc tính sinh vật.",
+          "Ưu tiên làm việc thật nhanh kể cả khi bỏ qua quy trình an toàn sinh học.",
+          "Chỉ cần kĩ năng bán hàng trực tuyến mà không cần sức khỏe tốt.",
+          "Chăm chỉ, chịu khó, yêu thiên nhiên, có sức khỏe tốt và kiến thức kĩ thuật nuôi, phòng bệnh."
+        ],
+        dung: 3,
+        giaiThich: "Lao động thủy sản thường làm việc ngoài trời, gắn với sinh vật sống nên đòi hỏi sức khỏe tốt, sự kiên trì, trách nhiệm cao, yêu thiên nhiên và nắm vững quy trình kĩ thuật.",
+        goiY: "Nghề thủy sản gắn chặt với sinh vật sống và môi trường nước ngoài trời.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C19-v1", slot: "C19", phan: 1, chuong: 5, bai: "5.1", mucDo: "Biet",
+        yccd: "Nêu các tiêu chuẩn chung về môi trường nuôi thủy sản",
+        cauHoi: "Màu nước ao nuôi nào sau đây thường được xem là phù hợp cho các loài thủy sản nước ngọt (như cá rô phi, cá tra)?",
+        dapAn: [
+          "Màu xanh nhạt (xanh nõn chuối), thể hiện mật độ tảo lục phát triển tốt.",
+          "Màu đỏ gạch đậm do nước mang nhiều phù sa lơ lửng dày đặc.",
+          "Màu xanh rêu đậm đóng váng dày trên mặt nước do tảo lam bùng phát.",
+          "Màu đen sẫm có mùi hôi thối bốc lên từ lớp bùn đáy ao."
+        ],
+        dung: 0,
+        giaiThich: "Nước ngọt nuôi thủy sản thích hợp có màu xanh nhạt (xanh nõn chuối) nhờ tảo lục có lợi. Nước lợ/mặn phù hợp có màu vàng nâu (màu nước trà). Các màu còn lại báo hiệu môi trường ao bất lợi.",
+        goiY: "Nhớ màu nước chuẩn cho nước ngọt (xanh nõn chuối) và nước lợ/mặn (vàng nâu).",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C20-v1", slot: "C20", phan: 1, chuong: 5, bai: "5.1", mucDo: "Biet",
+        yccd: "Trình bày các yêu cầu chính của môi trường nuôi thủy sản (nguồn nước, độ trong của nước, nồng độ oxygen trong nước…)",
+        cauHoi: "Trong các chỉ tiêu đánh giá môi trường nước ao nuôi, chỉ tiêu nào thuộc nhóm chỉ tiêu thủy hóa?",
+        dapAn: [
+          "Nhiệt độ nước ao nuôi.",
+          "Độ trong của nước đo bằng đĩa Secchi.",
+          "Hàm lượng oxygen hòa tan (DO) và độ pH của nước.",
+          "Màu sắc nước quan sát bằng mắt thường."
+        ],
+        dung: 2,
+        giaiThich: "Oxygen hòa tan (DO), pH, độ mặn và khí độc (như NH₃) là các chỉ tiêu thủy hóa. Nhiệt độ, độ trong và màu nước thuộc nhóm chỉ tiêu thủy lí.",
+        goiY: "Thủy hóa liên quan đến tính chất hóa học và các chất khí/muối hòa tan trong nước.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C21-v1", slot: "C21", phan: 1, chuong: 5, bai: "5.1", mucDo: "Hieu",
+        yccd: "Phân tích các yêu cầu chính của môi trường nuôi thủy sản",
+        cauHoi: "Vì sao khi nước ao nuôi cá quá đục (độ trong quá thấp) lại dễ dẫn đến tình trạng suy giảm hàm lượng oxygen hòa tan?",
+        dapAn: [
+          "Nước quá đục làm tăng cường ánh sáng chiếu xuống đáy nên cá ngừng hô hấp.",
+          "Hạt lơ lửng cản trở ánh sáng truyền vào nước, làm giảm quang hợp của thực vật phù du.",
+          "Độ trong thấp làm nước ao tự động mất hoàn toàn muối khoáng hòa tan.",
+          "Nước đục khiến nhiệt độ nước luôn giảm xuống dưới ngưỡng đóng băng."
+        ],
+        dung: 1,
+        giaiThich: "Độ trong quá thấp ngăn cản ánh sáng xuyên xuống tầng nước, làm giảm khả năng quang hợp tạo oxygen của tảo và thực vật phù du, đồng thời hạt phù sa còn bám vào mang cá gây khó hô hấp.",
+        goiY: "Ánh sáng yếu ảnh hưởng trực tiếp tới quá trình quang hợp tạo oxygen trong ao.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C22-v1", slot: "C22", phan: 1, chuong: 5, bai: "5.1", mucDo: "Hieu",
+        yccd: "Phân tích ảnh hưởng của một số yếu tố phi sinh học đến môi trường nuôi thủy sản",
+        cauHoi: "Khi ao nuôi mật độ cao tích tụ nhiều thức ăn dư thừa và chất thải hữu cơ, chuỗi biến đổi môi trường nào sau đây xảy ra?",
+        dapAn: [
+          "Chất hữu cơ tăng → vi sinh vật phân hủy mạnh → tiêu tốn nhiều oxygen hòa tan và phát sinh khí độc.",
+          "Chất hữu cơ tăng → hàm lượng oxygen hòa tan tăng vọt → nước ao trong sạch hơn.",
+          "Thức ăn thừa tăng → độ pH luôn giữ nguyên tuyệt đối → không ảnh hưởng đến cá nuôi.",
+          "Chất thải tăng → toàn bộ vi khuẩn gây bệnh tự tiêu biến → giảm chi phí xử lí nước."
+        ],
+        dung: 0,
+        giaiThich: "Thức ăn thừa và mùn bã hữu cơ bị vi sinh vật phân hủy sẽ tiêu thụ mạnh oxygen hòa tan (làm giảm DO) và sinh ra các khí độc như NH₃, H₂S gây sốc hoặc chết thủy sản.",
+        goiY: "Quá trình phân hủy chất hữu cơ trong nước tiêu tốn oxygen và tạo khí độc.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C23-v1", slot: "C23", phan: 1, chuong: 5, bai: "5.1", mucDo: "VanDung",
+        yccd: "Xác định các yếu tố ảnh hưởng đến môi trường nuôi thủy sản ở gia đình, địa phương và đề xuất giải pháp khắc phục",
+        cauHoi: "Vào khoảng 5 giờ 30 sáng, hộ nuôi cá rô phi tại Cai Lậy thấy cá nổi đầu hàng loạt trên mặt ao, kết quả đo oxygen hòa tan (DO) thấp hơn nhiều so với ngưỡng thích hợp. Giải pháp xử lí cấp bách và đúng kĩ thuật nhất là gì?",
+        dapAn: [
+          "Tăng gấp đôi lượng thức ăn công nghiệp ngay lập tức để cá có thêm sức khỏe.",
+          "Thả bổ sung thêm cá giống mới vào ao để tăng khả năng khuấy đảo nước.",
+          "Ngừng cho ăn tạm thời và vận hành ngay hệ thống quạt nước hoặc máy sục khí tăng DO.",
+          "Che kín toàn bộ mặt ao suốt ban ngày để ngăn ánh sáng mặt trời chiếu xuống."
+        ],
+        dung: 2,
+        giaiThich: "Cá nổi đầu lúc sáng sớm kèm DO thấp là dấu hiệu thiếu oxygen nghiêm trọng. Cần bật ngay quạt nước/máy sục khí để hòa tan oxygen từ không khí vào nước và tạm ngừng cho ăn để tránh làm tăng tiêu hao oxygen.",
+        goiY: "Khi thiếu oxygen cấp tính, ưu tiên bổ sung oxygen nhanh và giảm tải chất thải.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "C24-v1", slot: "C24", phan: 1, chuong: 5, bai: "5.1", mucDo: "VanDung",
+        yccd: "Đo/đọc một số chỉ tiêu cơ bản của nước nuôi thủy sản (dạng tình huống: chọn dụng cụ, cách đo, đọc kết quả; chỉ dùng chỉ tiêu và ngưỡng có trong SGK)",
+        cauHoi: "Một học sinh dùng máy đo cầm tay đang ở chế độ đo pH và muốn chuyển sang so sánh hàm lượng oxygen hòa tan (DO) giữa đầu cống cấp nước và góc cuối ao. Thao tác nào sau đây đúng kĩ thuật?",
+        dapAn: [
+          "Giữ nguyên chế độ pH, cắm đầu đo vào một vị trí rồi tự quy đổi sang giá trị DO.",
+          "Lấy nước ở hai vị trí trộn chung vào một xô nhựa rồi đo một lần để tiết kiệm thời gian.",
+          "Cắm điện cực trực tiếp xuống ao khi chưa tháo nắp bảo vệ để tránh bẩn đầu đo.",
+          "Chuyển máy sang chế độ đo DO, mở nắp bảo vệ điện cực, đo riêng từng vị trí, chờ số ổn định rồi ghi lại."
+        ],
+        dung: 3,
+        giaiThich: "Để so sánh chính xác hai vị trí, phải chuyển thiết bị sang đúng chế độ DO, tháo nắp bảo vệ đầu dò, đo tách biệt từng điểm (không trộn mẫu) và đợi giá trị hiển thị ổn định trước khi ghi nhận.",
+        goiY: "Muốn so sánh hai điểm thì không được trộn mẫu và luôn chọn đúng chế độ đo.",
+        canXacMinh: false, ghiChuGV: ""
+      },
+
+      /* -------------------- PHẦN II: 4 CÂU ĐÚNG – SAI -------------------- */
+      {
+        id: "DS1-v1", slot: "DS1", phan: 2, chuong: 3, bai: "3.2",
+        dan: "Một địa phương vùng ngập nước Đồng bằng sông Cửu Long có diện tích rừng tràm phòng hộ và rừng sản xuất xen kẽ đất canh tác nông nghiệp. Vào mùa khô, nguy cơ cháy rừng và khai thác gỗ trái phép tăng cao; một số hộ đề nghị chặt trắng rừng phòng hộ để lấy đất trồng cây ngắn ngày.",
+        y: [
+          {
+            nhan: "a", mucDo: "Biet",
+            noiDung: "Tuần tra kiểm soát, phòng cháy chữa cháy rừng và tuyên truyền nâng cao ý thức cộng đồng là những biện pháp bảo vệ rừng phổ biến.",
+            dung: true,
+            giaiThich: "Đúng. Đây là các nhóm biện pháp cơ bản, phổ biến trong bảo vệ tài nguyên rừng hiện nay."
+          },
+          {
+            nhan: "b", mucDo: "Hieu",
+            noiDung: "So với khai thác chọn, biện pháp khai thác trắng luôn giữ được tán rừng che phủ liên tục và hoàn toàn không gây xói mòn đất.",
+            dung: false,
+            giaiThich: "Sai. Khai thác trắng chặt toàn bộ cây trên khoảnh rừng nên làm mất lớp tán che phủ, dễ gây rửa trôi và xói mòn đất hơn nhiều so với khai thác chọn."
+          },
+          {
+            nhan: "c", mucDo: "VanDung",
+            noiDung: "Thực trạng nguy cơ cháy rừng mùa khô và ý định chuyển đổi rừng phòng hộ sang cây ngắn ngày cho thấy công tác bảo vệ rừng tại địa phương đang đối mặt nhiều áp lực cần sớm khắc phục.",
+            dung: true,
+            giaiThich: "Đúng. Cháy rừng và áp lực chuyển đổi mục đích sử dụng đất rừng phòng hộ là nguy cơ trực tiếp làm suy thoái tài nguyên rừng."
+          },
+          {
+            nhan: "d", mucDo: "VanDung",
+            noiDung: "Địa phương nên đồng ý cho chặt trắng toàn bộ khu rừng tràm phòng hộ trong mùa khô để tăng thu nhập nhanh cho người dân.",
+            dung: false,
+            giaiThich: "Sai. Rừng phòng hộ có chức năng bảo vệ sinh thái, nguồn nước nên không được phép chặt trắng; cần giữ rừng, tăng cường phòng cháy mùa khô và phát triển sinh kế bền vững dưới tán rừng."
+          }
+        ],
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "DS2-v1", slot: "DS2", phan: 2, chuong: 4, bai: "4.1",
+        dan: "Tại khu vực Đồng bằng sông Cửu Long, nhiều hợp tác xã nuôi cá tra và tôm càng xanh đang liên kết với doanh nghiệp chế biến xuất khẩu, từng bước áp dụng cảm biến theo dõi môi trường nước và ghi chép nhật kí điện tử truy xuất nguồn gốc, đồng thời tuyên truyền người dân không đánh bắt bằng xung điện trên sông rạch.",
+        y: [
+          {
+            nhan: "a", mucDo: "Biet",
+            noiDung: "Thủy sản đóng vai trò cung cấp thực phẩm giàu protein, tạo việc làm, đóng góp kim ngạch xuất khẩu và góp phần bảo vệ chủ quyền biển đảo.",
+            dung: true,
+            giaiThich: "Đúng. Đây là các vai trò trọng tâm của ngành thủy sản đối với đời sống, kinh tế – xã hội và an ninh quốc phòng."
+          },
+          {
+            nhan: "b", mucDo: "Hieu",
+            noiDung: "Trong bối cảnh cách mạng công nghiệp 4.0, ứng dụng công nghệ số và tự động hóa giúp nâng cao năng suất, kiểm soát chất lượng và mở rộng triển vọng xuất khẩu thủy sản.",
+            dung: true,
+            giaiThich: "Đúng. Công nghệ 4.0 (IoT, cảm biến, truy xuất điện tử) giúp giám sát ao nuôi chính xác, giảm rủi ro và đáp ứng yêu cầu khắt khe của thị trường quốc tế."
+          },
+          {
+            nhan: "c", mucDo: "VanDung",
+            noiDung: "Để bảo vệ nguồn lợi thủy sản tự nhiên trên sông rạch, cộng đồng cần khuyến khích sử dụng lưới mắt thật nhỏ và xung điện để thu hoạch nhanh hơn.",
+            dung: false,
+            giaiThich: "Sai. Xung điện và lưới mắt quá nhỏ là hình thức khai thác tận diệt, phá hủy cả cá giống và hệ sinh thái thủy sinh nên bị nghiêm cấm."
+          },
+          {
+            nhan: "d", mucDo: "VanDung",
+            noiDung: "Việc liên kết hợp tác xã nuôi cá tra, tôm càng xanh đạt chuẩn tại địa phương góp phần nâng giá trị nông sản và tạo sinh kế bền vững cho người dân vùng ĐBSCL.",
+            dung: true,
+            giaiThich: "Đúng. Sản xuất theo chuỗi liên kết và tiêu chuẩn sạch giúp ổn định đầu ra, nâng cao thu nhập và bảo vệ môi trường vùng nuôi."
+          }
+        ],
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "DS3-v1", slot: "DS3", phan: 2, chuong: 5, bai: "5.2",
+        dan: "Một hộ nuôi cá tại Đồng Tháp chuẩn bị cấp nước vào ao nuôi mới: nước được bơm qua túi lọc vào ao lắng, sau đó khử khuẩn bằng chlorine nhưng mới quạt nước được 3 ngày (chưa kiểm tra hết dư chlorine) đã dự định bơm ngay vào ao thả cá giống. Ở ao nuôi cũ vừa thu hoạch, nước đáy giàu mùn bã hữu cơ và có mùi hôi khí độc NH₃.",
+        y: [
+          {
+            nhan: "a", mucDo: "Biet",
+            noiDung: "Thức ăn dư thừa, chất thải thủy sản và hóa chất tồn dư là những nguyên nhân gây ô nhiễm môi trường nuôi, làm thủy sản dễ mắc bệnh và giảm năng suất.",
+            dung: true,
+            giaiThich: "Đúng. Ô nhiễm nước ao làm suy giảm sức đề kháng, phát sinh dịch bệnh và ảnh hưởng trực tiếp tới năng suất vụ nuôi."
+          },
+          {
+            nhan: "b", mucDo: "Hieu",
+            noiDung: "Trong xử lí nước trước khi nuôi, các bước cơ bản thường gồm lắng lọc loại cặn rác, diệt tạp – khử khuẩn và khử hết dư hóa chất trước khi cấp vào ao nuôi.",
+            dung: true,
+            giaiThich: "Đúng. Cần loại bỏ tạp chất cơ học, diệt mầm bệnh và đảm bảo hết tồn dư hóa chất để không gây độc cho con giống."
+          },
+          {
+            nhan: "c", mucDo: "VanDung",
+            noiDung: "Hộ nuôi có thể bơm ngay nước vừa khử chlorine sau 3 ngày vào thả cá giống mà không cần kiểm tra dư lượng hóa chất.",
+            dung: false,
+            giaiThich: "Sai. Chlorine còn tồn dư trong nước sẽ gây độc trực tiếp cho cá giống; bắt buộc phải quạt nước đủ thời gian và kiểm tra hết dư hóa chất mới được cấp vào ao thả giống."
+          },
+          {
+            nhan: "d", mucDo: "VanDung",
+            noiDung: "Với ao nước thải giàu mùn bã hữu cơ và khí độc NH₃ sau thu hoạch, hộ nuôi có thể áp dụng chế phẩm vi sinh vật có lợi phù hợp để phân giải chất hữu cơ và chuyển hóa khí độc trước khi xả.",
+            dung: true,
+            giaiThich: "Đúng. Công nghệ sinh học sử dụng các nhóm vi sinh vật chuyên biệt (phân giải hữu cơ, chuyển hóa nitrogen) là giải pháp xử lí nước thải an toàn và thân thiện môi trường."
+          }
+        ],
+        canXacMinh: false, ghiChuGV: ""
+      },
+      {
+        id: "DS4-v1", slot: "DS4", phan: 2, chuong: 5, bai: "5.3",
+        dan: "Gia đình em nuôi cá tra và cá rô phi tại vùng Cai Lậy. Trong đợt nắng nóng kéo dài, nhiệt độ nước mặt buổi trưa tăng cao; đồng thời vào sáng sớm hôm sau, ao cá có biểu hiện giảm oxygen hòa tan. Gia đình đang xây dựng lịch theo dõi định kì các yếu tố môi trường ao nuôi.",
+        y: [
+          {
+            nhan: "a", mucDo: "Biet",
+            noiDung: "Định kì đo và theo dõi các chỉ tiêu nhiệt độ, pH, độ trong, oxygen hòa tan và quản lí lượng thức ăn là những biện pháp quản lí môi trường nuôi thủy sản phổ biến.",
+            dung: true,
+            giaiThich: "Đúng. Theo dõi định kì các yếu tố thủy lí, thủy hóa và quản lí thức ăn giúp phát hiện sớm biến động xấu của ao nuôi."
+          },
+          {
+            nhan: "b", mucDo: "Hieu",
+            noiDung: "Quản lí tốt môi trường nuôi không chỉ giúp thủy sản sinh trưởng nhanh mà còn giảm nguy cơ bùng phát dịch bệnh và hạn chế chi phí xử lí sự cố.",
+            dung: true,
+            giaiThich: "Đúng. Phòng ngừa và duy trì môi trường ổn định luôn hiệu quả, ít tốn kém hơn xử lí khi ao đã ô nhiễm nặng."
+          },
+          {
+            nhan: "c", mucDo: "VanDung",
+            noiDung: "Tình huống 1 (nắng nóng buổi trưa): Nên giảm bớt lượng thức ăn vào thời điểm nắng gắt, dùng lưới che mát hoặc cấp bổ sung nguồn nước mát đã xử lí để ổn định nhiệt độ ao.",
+            dung: true,
+            giaiThich: "Đúng. Che nắng, bổ sung nước mát hợp lí và điều chỉnh khẩu phần ăn giúp tránh sốc nhiệt và giảm tích tụ thức ăn thừa trong ngày nắng nóng."
+          },
+          {
+            nhan: "d", mucDo: "VanDung",
+            noiDung: "Tình huống 2 (giảm oxygen sáng sớm): Nên bỏ hẳn lịch đo oxygen lúc rạng sáng và chỉ đo vào buổi trưa vì ban đêm cá không tiêu thụ oxygen.",
+            dung: false,
+            giaiThich: "Sai. Ban đêm cả cá và tảo đều hô hấp tiêu thụ oxygen trong khi không có quang hợp nên oxygen thường xuống thấp nhất lúc sáng sớm; cần ưu tiên kiểm tra vào thời điểm này."
+          }
+        ],
+        canXacMinh: false, ghiChuGV: ""
+      }
+    ];
+
+    /* =========================================================================
+       TIỆN ÍCH AN TOÀN, BỘ NHỚ & KIỂM ĐỊNH NGÂN HÀNG
+       ========================================================================= */
+    const STORAGE_KEY = "cn12_hk1_review_v1";
+    let memoryStore = null;
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function defaultState() {
+      return {
+        profile: { name: "", className: "" },
+        theme: null,
+        unitStats: {},    // { "1.1": { right: 0, total: 0 } }
+        wrongBank: {},    // { "C1-v1": { streak: 0, lastWrong: ts } }
+        examHistory: [],  // [{ date, score, p1, p2, durationSec, weakUnits }]
+        activeExam: null, // saved in-progress exam
+        fontLarge: false,
+        configOverrides: {},
+        scoreRecords: []  // Bảng ghi nhận điểm thi thử của học sinh
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed);
+        }
+      } catch (e) {
+        if (memoryStore) return memoryStore;
+      }
+      return memoryStore || defaultState();
+    }
+
+    function saveState() {
+      memoryStore = state;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Bỏ qua khi localStorage bị chặn, dùng memoryStore
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openModal(title, message, onConfirm, confirmLabel) {
+      const backdrop = document.getElementById("modalBackdrop");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const btnOk = document.getElementById("modalConfirm");
+      btnOk.textContent = confirmLabel || "Đồng ý";
+      const btnCancel = document.getElementById("modalCancel");
+
+      function close() {
+        backdrop.classList.remove("open");
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+      }
+      btnOk.onclick = () => { close(); if (onConfirm) onConfirm(); };
+      btnCancel.onclick = close;
+      backdrop.classList.add("open");
+      btnOk.focus();
+    }
+
+    /* Hàm chấm điểm Đúng–Sai theo CONFIG.CHAM_DUNG_SAI */
+    function scoreDSQuestion(correctCount) {
+      if (CONFIG.CHAM_DUNG_SAI === "tung-y") {
+        return correctCount * 0.25;
+      }
+      const table = [0, 0.10, 0.25, 0.50, 1.00];
+      return table[correctCount] || 0;
+    }
+
+    /* Kiểm định toàn bộ ngân hàng câu hỏi theo ma trận 3A & 3B */
+    function validateBank() {
+      const errors = [];
+      const warnings = [];
+      const bySlot = {};
+      const ids = new Set();
+
+      QUESTION_BANK.forEach((q, idx) => {
+        if (ids.has(q.id)) errors.push("Trùng mã id: " + q.id);
+        ids.add(q.id);
+        if (!bySlot[q.slot]) bySlot[q.slot] = [];
+        bySlot[q.slot].push(q);
+
+        if (q.phan === 1) {
+          if (!Array.isArray(q.dapAn) || q.dapAn.length !== 4) {
+            errors.push(q.id + ": Phải có đúng 4 phương án trả lời.");
+          }
+          if (typeof q.dung !== "number" || q.dung < 0 || q.dung > 3) {
+            errors.push(q.id + ": Chỉ số đáp án đúng phải nằm trong 0–3.");
+          }
+        } else if (q.phan === 2) {
+          if (!Array.isArray(q.y) || q.y.length !== 4) {
+            errors.push(q.id + ": Câu đúng–sai phải có đúng 4 ý a, b, c, d.");
+          } else {
+            const trues = q.y.filter(x => x.dung === true).length;
+            if (trues === 0 || trues === 4) {
+              warnings.push(q.id + ": Nên trộn ít nhất 1 ý đúng và 1 ý sai.");
+            }
+          }
+        } else {
+          errors.push("Câu #" + (idx + 1) + ": Trường phan phải là 1 hoặc 2.");
+        }
+      });
+
+      let p1Counts = { Biet: 0, Hieu: 0, VanDung: 0 };
+      MATRIX_PART1.forEach(m => {
+        const list = bySlot[m.slot] || [];
+        if (list.length === 0) {
+          errors.push("Thiếu ô ma trận Phần I: " + m.slot + " (Bài " + m.bai + ").");
+        } else {
+          p1Counts[m.mucDo]++;
+          list.forEach(q => {
+            if (q.mucDo !== m.mucDo) errors.push(q.id + ": Mức độ " + q.mucDo + " không khớp ô " + m.slot + " (" + m.mucDo + ").");
+            if (q.bai !== m.bai) errors.push(q.id + ": Bài " + q.bai + " không khớp ô " + m.slot + " (" + m.bai + ").");
+          });
+        }
+      });
+
+      let p2Counts = { Biet: 0, Hieu: 0, VanDung: 0 };
+      MATRIX_PART2.forEach(m => {
+        const list = bySlot[m.slot] || [];
+        if (list.length === 0) {
+          errors.push("Thiếu ô ma trận Phần II: " + m.slot + " (Bài " + m.bai + ").");
+        } else {
+          m.yMucDo.forEach(lv => p2Counts[lv]++);
+          list.forEach(q => {
+            if (q.bai !== m.bai) errors.push(q.id + ": Bài " + q.bai + " không khớp ô " + m.slot + " (" + m.bai + ").");
+            if (Array.isArray(q.y) && q.y.length === 4) {
+              q.y.forEach((item, i) => {
+                if (item.mucDo !== m.yMucDo[i]) {
+                  errors.push(q.id + " ý " + item.nhan + ": Mức độ " + item.mucDo + " không khớp " + m.yMucDo[i] + ".");
+                }
+              });
+            }
+          });
+        }
+      });
+
+      if (p1Counts.Biet !== 12 || p1Counts.Hieu !== 8 || p1Counts.VanDung !== 4) {
+        errors.push("Tổng mức độ Phần I chưa khớp 12 Biết / 8 Hiểu / 4 Vận dụng.");
+      }
+      if (p2Counts.Biet !== 4 || p2Counts.Hieu !== 4 || p2Counts.VanDung !== 8) {
+        errors.push("Tổng mức độ Phần II chưa khớp 4 Biết / 4 Hiểu / 8 Vận dụng.");
+      }
+
+      return { ok: errors.length === 0, errors, warnings, bySlot, p1Counts, p2Counts };
+    }
+
+    /* =========================================================================
+       TRẠNG THÁI ỨNG DỤNG & ĐIỀU HƯỚNG
+       ========================================================================= */
+    let state = loadState();
+    let currentView = "home";
+    let practiceSession = null;
+    let examTimerId = null;
+    let examDeadline = null;
+    let lastResult = null;
+    let resultReviewFilter = "all";
+    let practiceFilter = { chuong: "all", bai: "all", mucDo: "all", phan: "all", soCau: "all" };
+
+    function applyConfigOverrides() {
+      if (state.configOverrides && typeof state.configOverrides === "object") {
+        Object.assign(CONFIG, state.configOverrides);
+      }
+    }
+
+    function applyFontSize() {
+      document.documentElement.classList.toggle("font-lg", !!state.fontLarge);
+      const btn = document.getElementById("btnFontSize");
+      if (btn) btn.textContent = state.fontLarge ? "A-" : "A+";
+    }
+
+    function toggleFontSize() {
+      state.fontLarge = !state.fontLarge;
+      saveState();
+      applyFontSize();
+      showToast(state.fontLarge ? "🔎 Đã bật cỡ chữ lớn dễ đọc." : "Đã quay về cỡ chữ tiêu chuẩn.");
+    }
+
+    function exportScoreCSV() {
+      const rows = state.scoreRecords || [];
+      if (!rows.length) {
+        showToast("Chưa có lượt điểm nào được ghi nhận để xuất.");
+        return;
+      }
+      const header = ["STT", "Họ và tên", "Lớp", "Tổng điểm (/10)", "Phần I (/6)", "Phần II (/4)", "Thời gian làm", "Bài cần ôn nhất", "Thời điểm nộp"];
+      const lines = [header.join(",")];
+      rows.forEach((rec, i) => {
+        const vals = [
+          i + 1,
+          rec.name || "Chưa nhập",
+          rec.className || "",
+          rec.score.toFixed(2),
+          rec.p1.toFixed(2),
+          rec.p2.toFixed(2),
+          formatTime(rec.durationSec),
+          (rec.weakUnits || []).map(b => "Bài " + b).join("; "),
+          rec.date
+        ].map(v => '"' + String(v).replace(/"/g, '""') + '"');
+        lines.push(vals.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Bang_ghi_nhan_diem_CN12_HK1.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📥 Đã xuất bảng điểm học sinh (CSV mở trực tiếp bằng Excel).");
+    }
+
+    function runStudentSimulation() {
+      state.profile.name = state.profile.name || "Nguyễn Minh Anh (Thử nghiệm)";
+      state.profile.className = state.profile.className || "12A1";
+      const exam = buildMatrixExam();
+      // Mô phỏng học sinh làm đúng 21/24 câu Phần I và các mức 4/4, 3/4, 2/4, 4/4 ở Phần II
+      const wrongP1Indices = new Set([7, 13, 22]); // 3 câu vận dụng làm nhầm
+      const dsCorrectTargets = [4, 3, 2, 4];
+      let dsIdx = 0;
+      exam.items.forEach((it, idx) => {
+        const q = getQuestionById(it.qId);
+        if (it.phan === 1) {
+          const rightPos = it.order.indexOf(q.dung);
+          it.answer = wrongP1Indices.has(idx) ? ((rightPos + 1) % 4) : rightPos;
+        } else {
+          const target = dsCorrectTargets[dsIdx++] || 3;
+          it.answer = q.y.map((st, j) => (j < target ? st.dung : !st.dung));
+        }
+      });
+      exam.remainingSec = Math.max(60, exam.totalSec - 1640); // Làm trong 27 phút 20 giây
+      state.activeExam = exam;
+      saveState();
+      finishExam(false);
+      showToast("🧪 Đã hoàn tất chạy thử học sinh và ghi nhận điểm số!");
+    }
+
+    function applyTheme() {
+      let theme = state.theme;
+      if (!theme) {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        theme = prefersDark ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("btnTheme");
+      if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      state.theme = current === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    }
+
+    function stopExamTimer() {
+      if (examTimerId) {
+        if (examDeadline !== null && state.activeExam) {
+          state.activeExam.remainingSec = Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000));
+          saveState();
+        }
+        examDeadline = null;
+        clearInterval(examTimerId);
+        examTimerId = null;
+      }
+    }
+
+    function navigate(view, opts) {
+      if (currentView === "exam" && view !== "exam" && view !== "result" && state.activeExam) {
+        openModal(
+          "Tạm rời phòng thi thử?",
+          "Bài làm dở của em đã được tự động lưu trên máy. Em có thể quay lại làm tiếp bất cứ lúc nào.",
+          () => {
+            stopExamTimer();
+            currentView = view;
+            render(opts);
+          },
+          "Rời phòng thi"
+        );
+        return;
+      }
+      stopExamTimer();
+      currentView = view;
+      render(opts);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* Ghi nhận thống kê học tập & ngân hàng câu sai */
+    function recordQuestionOutcome(q, isFullyCorrect, unitRightDelta, unitTotalDelta) {
+      if (!state.unitStats[q.bai]) {
+        state.unitStats[q.bai] = { right: 0, total: 0 };
+      }
+      state.unitStats[q.bai].right += unitRightDelta;
+      state.unitStats[q.bai].total += unitTotalDelta;
+
+      if (!isFullyCorrect) {
+        state.wrongBank[q.id] = { streak: 0, lastWrong: Date.now() };
+      } else if (state.wrongBank[q.id]) {
+        state.wrongBank[q.id].streak += 1;
+        if (state.wrongBank[q.id].streak >= 2) {
+          delete state.wrongBank[q.id];
+          showToast("🎉 Tuyệt vời! Em đã làm đúng 2 lần liên tiếp và xóa câu này khỏi danh sách sai.");
+        }
+      }
+      saveState();
+    }
+
+    function computeOverallMastery() {
+      let r = 0, t = 0;
+      Object.values(state.unitStats).forEach(u => { r += u.right; t += u.total; });
+      return t === 0 ? 0 : Math.round((r / t) * 100);
+    }
+
+    /* =========================================================================
+       RENDER CHÍNH
+       ========================================================================= */
+    function render(opts) {
+      const app = document.getElementById("app");
+      if (currentView === "home") renderHome(app);
+      else if (currentView === "practice-setup") renderPracticeSetup(app);
+      else if (currentView === "practice-run") renderPracticeRun(app);
+      else if (currentView === "exam") renderExam(app);
+      else if (currentView === "result") renderResult(app);
+      else if (currentView === "wrong") renderWrongList(app);
+      else if (currentView === "progress") renderProgress(app);
+      else if (currentView === "debug") renderDebug(app);
+      renderFooter();
+    }
+
+    function renderFooter() {
+      const f = document.getElementById("footerInfo");
+      f.innerHTML =
+        `<div><strong>${esc(CONFIG.GIAO_VIEN)}</strong> · ${esc(CONFIG.TRUONG)} · SGK ${esc(CONFIG.BO_SGK)}</div>` +
+        `<div>${esc(CONFIG.NGUON_MA_TRAN)}</div>` +
+        `<div>Điểm và tiến độ lưu trên trình duyệt này. Sau khi thi, em có thể chia sẻ kết quả cho thầy/cô.</div>`;
+
+    }
+
+    /* =========================================================================
+       6.1 MÀN HÌNH CHÀO
+       ========================================================================= */
+    function renderHome(app) {
+      const wrongCount = Object.keys(state.wrongBank).length;
+      const latestExam = state.examHistory.length > 0 ? state.examHistory[0].score.toFixed(2) : "—";
+      const mastery = computeOverallMastery();
+
+      let resumeHtml = "";
+      if (state.activeExam) {
+        resumeHtml = `
+          <div class="banner-warn">
+            <div>
+              <strong>⏳ Em đang có một đề thi thử làm dở</strong>
+              <div class="text-muted">Còn ${esc(formatTime(state.activeExam.remainingSec))} · Đã trả lời ${countExamAnswered(state.activeExam)}/28 câu</div>
+            </div>
+            <div class="row-gap">
+              <button type="button" class="btn btn-amber btn-sm" id="btnResumeExam">▶ Làm tiếp ngay</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDiscardExam">Hủy bài dở</button>
+            </div>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <section class="card hero">
+          <div class="hero-badge">🌲 Lâm nghiệp &nbsp;·&nbsp; 🐟 Thủy sản &nbsp;·&nbsp; Năm học ${esc(CONFIG.NAM_HOC)}</div>
+          <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
+          <p>Bám sát chuẩn ma trận 28 câu (24 Nhiều lựa chọn + 4 Đúng–Sai) · Bối cảnh thực tiễn ${esc(CONFIG.DIA_PHUONG)}.</p>
+          <div class="home-actions">
+            <button type="button" class="btn" id="cardPractice">Luyện tập theo bài</button>
+            <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : "Thi thử " + CONFIG.THOI_GIAN_PHUT + " phút"}</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>${esc(latestExam)}</strong><span>Điểm thi gần nhất</span></div>
+            <div class="hero-stat"><strong>${wrongCount}</strong><span>Câu sai cần ôn</span></div>
+            <div class="hero-stat"><strong>${mastery}%</strong><span>Tỉ lệ nắm vững</span></div>
+          </div>
+        </section>
+
+        ${resumeHtml}
+
+        <section class="card">
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="inpName">Họ và tên (tùy chọn, lưu trên máy)</label>
+              <input type="text" id="inpName" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(state.profile.name)}">
+            </div>
+            <div>
+              <label class="field-label" for="inpClass">Lớp</label>
+              <input type="text" id="inpClass" placeholder="Ví dụ: 12A1" value="${esc(state.profile.className)}">
+            </div>
+            <button type="button" class="btn btn-primary" id="btnSaveProfile">💾 Lưu thông tin</button>
+          </div>
+        </section>
+
+        <section class="menu-grid" aria-label="Các chế độ ôn tập">
+          <button type="button" class="menu-card" id="cardWrong">
+            <div class="menu-card-head">
+              <span class="menu-emoji" style="background:var(--danger-soft)">🔁</span>
+              <span class="pill pill-danger">${wrongCount} câu đang chờ</span>
+            </div>
+            <h2>Ôn lại câu sai</h2>
+            <p>Tự động gom câu từng làm sai từ luyện tập và thi thử. Làm đúng 2 lần liên tiếp sẽ xóa khỏi danh sách.</p>
+          </button>
+
+          <button type="button" class="menu-card" id="cardProgress">
+            <div class="menu-card-head">
+              <span class="menu-emoji" style="background:var(--violet-soft)">📊</span>
+              <span class="pill pill-violet">5 chương · 16 bài</span>
+            </div>
+            <h2>Tiến độ của em</h2>
+            <p>Theo dõi tỉ lệ nắm vững từng đơn vị kiến thức, lịch sử thi thử và quản lí dữ liệu lưu trên máy.</p>
+          </button>
+        </section>
+      `;
+
+      const syncProfile = () => {
+        state.profile.name = document.getElementById("inpName").value.trim();
+        state.profile.className = document.getElementById("inpClass").value.trim();
+        saveState();
+      };
+      document.getElementById("inpName").addEventListener("input", syncProfile);
+      document.getElementById("inpClass").addEventListener("input", syncProfile);
+      document.getElementById("btnSaveProfile").addEventListener("click", () => {
+        syncProfile();
+        showToast("✅ Đã lưu thông tin học sinh trên máy này.");
+      });
+      document.getElementById("cardPractice").addEventListener("click", () => navigate("practice-setup"));
+      document.getElementById("cardExam").addEventListener("click", startOrResumeExam);
+      document.getElementById("cardWrong").addEventListener("click", () => navigate("wrong"));
+      document.getElementById("cardProgress").addEventListener("click", () => navigate("progress"));
+
+      const btnRes = document.getElementById("btnResumeExam");
+      if (btnRes) btnRes.addEventListener("click", () => navigate("exam"));
+      const btnDis = document.getElementById("btnDiscardExam");
+      if (btnDis) {
+        btnDis.addEventListener("click", () => {
+          openModal("Hủy bài thi đang làm dở?", "Toàn bộ đáp án chưa nộp của đề thi thử này sẽ bị xóa.", () => {
+            state.activeExam = null;
+            saveState();
+            renderHome(app);
+            showToast("Đã hủy bài thi thử đang làm dở.");
+          }, "Xóa bài dở");
+        });
+      }
+    }
+
+    /* =========================================================================
+       6.2 LUYỆN TẬP THEO BÀI
+       ========================================================================= */
+    function getFilteredQuestions(f) {
+      return QUESTION_BANK.filter(q => {
+        if (f.chuong !== "all" && String(q.chuong) !== String(f.chuong)) return false;
+        if (f.bai !== "all" && q.bai !== f.bai) return false;
+        if (f.phan !== "all" && String(q.phan) !== String(f.phan)) return false;
+        if (f.mucDo !== "all") {
+          if (q.phan === 1 && q.mucDo !== f.mucDo) return false;
+          if (q.phan === 2 && !q.y.some(item => item.mucDo === f.mucDo)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPracticeSetup(app) {
+      const unitOptions = Object.keys(UNITS)
+        .filter(k => practiceFilter.chuong === "all" || String(UNITS[k].chuong) === String(practiceFilter.chuong))
+        .map(k => `<option value="${esc(k)}" ${practiceFilter.bai === k ? "selected" : ""}>Bài ${esc(k)} – ${esc(UNITS[k].ten)}</option>`)
+        .join("");
+
+      const matched = getFilteredQuestions(practiceFilter);
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row-between mb-8">
+            <h1 style="margin:0;font-size:1.3rem">📚 Luyện tập theo bài</h1>
+            <button type="button" class="btn btn-outline btn-sm" id="btnBackHome">← Trang chủ</button>
+          </div>
+          <p class="text-muted">Chọn phạm vi muốn ôn tập. Thứ tự câu và thứ tự phương án A–D sẽ được xáo ngẫu nhiên mỗi lượt.</p>
+
+          <div class="filter-grid mt-12">
+            <div>
+              <label class="field-label" for="fltChuong">Chương</label>
+              <select id="fltChuong">
+                <option value="all" ${practiceFilter.chuong === "all" ? "selected" : ""}>Tất cả 5 chương</option>
+                ${CHAPTERS.map(c => `<option value="${c.id}" ${String(practiceFilter.chuong) === String(c.id) ? "selected" : ""}>${esc(c.emoji + " " + c.ten)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fltBai">Đơn vị kiến thức</label>
+              <select id="fltBai">
+                <option value="all" ${practiceFilter.bai === "all" ? "selected" : ""}>Tất cả bài trong phạm vi</option>
+                ${unitOptions}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fltMucDo">Mức độ nhận thức</label>
+              <select id="fltMucDo">
+                <option value="all" ${practiceFilter.mucDo === "all" ? "selected" : ""}>Tất cả mức độ</option>
+                <option value="Biet" ${practiceFilter.mucDo === "Biet" ? "selected" : ""}>Biết</option>
+                <option value="Hieu" ${practiceFilter.mucDo === "Hieu" ? "selected" : ""}>Hiểu</option>
+                <option value="VanDung" ${practiceFilter.mucDo === "VanDung" ? "selected" : ""}>Vận dụng</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fltPhan">Dạng câu hỏi</label>
+              <select id="fltPhan">
+                <option value="all" ${practiceFilter.phan === "all" ? "selected" : ""}>Tất cả dạng câu</option>
+                <option value="1" ${practiceFilter.phan === "1" ? "selected" : ""}>Phần I – Nhiều lựa chọn</option>
+                <option value="2" ${practiceFilter.phan === "2" ? "selected" : ""}>Phần II – Đúng–Sai</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fltSoCau">Số lượng câu</label>
+              <select id="fltSoCau">
+                <option value="10" ${practiceFilter.soCau === "10" ? "selected" : ""}>10 câu</option>
+                <option value="20" ${practiceFilter.soCau === "20" ? "selected" : ""}>20 câu</option>
+                <option value="all" ${practiceFilter.soCau === "all" ? "selected" : ""}>Tất cả câu khớp lọc</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-between mt-16" style="padding-top:12px;border-top:1px solid var(--border)">
+            <div>Tìm thấy <strong>${matched.length}</strong> câu hỏi phù hợp.</div>
+            <button type="button" class="btn btn-primary" id="btnStartPractice" ${matched.length === 0 ? "disabled" : ""}>▶ Bắt đầu luyện tập</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnBackHome").addEventListener("click", () => navigate("home"));
+      document.getElementById("fltChuong").addEventListener("change", e => {
+        practiceFilter.chuong = e.target.value;
+        practiceFilter.bai = "all";
+        renderPracticeSetup(app);
+      });
+      document.getElementById("fltBai").addEventListener("change", e => { practiceFilter.bai = e.target.value; renderPracticeSetup(app); });
+      document.getElementById("fltMucDo").addEventListener("change", e => { practiceFilter.mucDo = e.target.value; renderPracticeSetup(app); });
+      document.getElementById("fltPhan").addEventListener("change", e => { practiceFilter.phan = e.target.value; renderPracticeSetup(app); });
+      document.getElementById("fltSoCau").addEventListener("change", e => { practiceFilter.soCau = e.target.value; renderPracticeSetup(app); });
+      document.getElementById("btnStartPractice").addEventListener("click", () => {
+        startPracticeWithQuestions(matched, practiceFilter.soCau, "Luyện tập theo bài");
+      });
+    }
+
+    function prepareQuestionInstance(q) {
+      if (q.phan === 1) {
+        const order = shuffleArray([0, 1, 2, 3]);
+        return {
+          q,
+          order,
+          shuffledOptions: order.map(i => q.dapAn[i]),
+          correctPos: order.indexOf(q.dung),
+          selected: null,
+          checked: false,
+          showHint: false
+        };
+      }
+      return {
+        q,
+        tfSelected: [null, null, null, null],
+        checked: false,
+        showHint: false
+      };
+    }
+
+    function startPracticeWithQuestions(pool, limitStr, title) {
+      let picked = shuffleArray(pool);
+      if (limitStr !== "all") {
+        picked = picked.slice(0, Number(limitStr));
+      }
+      if (picked.length === 0) {
+        showToast("Không có câu hỏi nào phù hợp.");
+        return;
+      }
+      practiceSession = {
+        title: title || "Luyện tập",
+        items: picked.map(prepareQuestionInstance),
+        index: 0,
+        correctCount: 0,
+        doneCount: 0,
+        finished: false
+      };
+      navigate("practice-run");
+    }
+
+    function renderPracticeRun(app) {
+      if (!practiceSession) { navigate("practice-setup"); return; }
+
+      if (practiceSession.finished) {
+        const total = practiceSession.items.length;
+        const pct = Math.round((practiceSession.correctCount / total) * 100);
+        app.innerHTML = `
+          <div class="card" style="text-align:center">
+            <div style="font-size:2.4rem">🎯</div>
+            <h1 style="margin:6px 0">Hoàn thành lượt ${esc(practiceSession.title)}!</h1>
+            <p class="text-muted">Em đạt <strong>${practiceSession.correctCount}/${total}</strong> câu đúng hoàn toàn (${pct}%).</p>
+            <div class="row-gap mt-16" style="justify-content:center">
+              <button type="button" class="btn btn-primary" id="btnAgain">🔁 Luyện bộ lọc mới</button>
+              <button type="button" class="btn btn-ocean" id="btnToWrong">Xem câu sai (${Object.keys(state.wrongBank).length})</button>
+              <button type="button" class="btn btn-outline" id="btnToHome">🏠 Trang chủ</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("btnAgain").addEventListener("click", () => navigate("practice-setup"));
+        document.getElementById("btnToWrong").addEventListener("click", () => navigate("wrong"));
+        document.getElementById("btnToHome").addEventListener("click", () => navigate("home"));
+        return;
+      }
+
+      const idx = practiceSession.index;
+      const total = practiceSession.items.length;
+      const item = practiceSession.items[idx];
+      const q = item.q;
+      const unitInfo = UNITS[q.bai];
+      const pct = Math.round(((idx + (item.checked ? 1 : 0)) / total) * 100);
+      const labels = ["A", "B", "C", "D"];
+
+      let bodyHtml = "";
+      if (q.phan === 1) {
+        bodyHtml = `
+          <h2 class="q-title">${esc(q.cauHoi)}</h2>
+          <div class="opt-list">
+            ${item.shuffledOptions.map((opt, i) => {
+              let cls = "opt-btn";
+              let mark = "";
+              if (item.checked) {
+                if (i === item.correctPos) { cls += " correct"; mark = " ✅"; }
+                else if (i === item.selected) { cls += " wrong"; mark = " ❌"; }
+              } else if (i === item.selected) {
+                cls += " selected";
+              }
+              return `
+                <button type="button" class="${cls}" data-opt="${i}" ${item.checked ? "disabled" : ""}>
+                  <span class="opt-badge">${labels[i]}</span>
+                  <span>${esc(opt)}${mark}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="q-context"><strong>Tình huống:</strong> ${esc(q.dan)}</div>
+          <div>
+            ${q.y.map((st, i) => {
+              const sel = item.tfSelected[i];
+              let itemCls = "tf-item";
+              let statusText = "";
+              if (item.checked) {
+                const isOk = sel === st.dung;
+                itemCls += isOk ? " tf-correct" : " tf-wrong";
+                statusText = isOk
+                  ? `<div style="margin-top:6px;font-size:0.9rem;color:var(--forest)"><strong>✅ Chính xác!</strong> ${esc(st.giaiThich)}</div>`
+                  : `<div style="margin-top:6px;font-size:0.9rem;color:var(--danger)"><strong>❌ Chưa đúng</strong> (Đáp án: ${st.dung ? "Đúng" : "Sai"}). ${esc(st.giaiThich)}</div>`;
+              }
+              return `
+                <div class="${itemCls}">
+                  <div class="tf-row">
+                    <div class="tf-text"><strong>${esc(st.nhan)})</strong> <span class="pill pill-violet" style="margin-right:4px">${esc(LEVEL_LABELS[st.mucDo])}</span> ${esc(st.noiDung)}</div>
+                    <div class="tf-actions">
+                      <button type="button" class="tf-choice ${sel === true ? "active-true" : ""}" data-tf="${i}" data-val="true" ${item.checked ? "disabled" : ""}>Đúng</button>
+                      <button type="button" class="tf-choice ${sel === false ? "active-false" : ""}" data-tf="${i}" data-val="false" ${item.checked ? "disabled" : ""}>Sai</button>
+                    </div>
+                  </div>
+                  ${statusText}
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${!item.checked ? `<div class="mt-12"><button type="button" class="btn btn-ocean" id="btnCheckTF">✔️ Kiểm tra 4 ý</button></div>` : ""}
+        `;
+      }
+
+      let feedbackHtml = "";
+      if (item.showHint && !item.checked && q.phan === 1 && q.goiY) {
+        feedbackHtml += `<div class="feedback hint"><div class="feedback-head">💡 Gợi ý</div><p>${esc(q.goiY)}</p></div>`;
+      }
+      if (item.checked) {
+        if (q.phan === 1) {
+          const isOk = item.selected === item.correctPos;
+          feedbackHtml += `
+            <div class="feedback ${isOk ? "ok" : "err"}">
+              <div class="feedback-head">${isOk ? "✅ Chính xác!" : "❌ Chưa đúng · Đáp án đúng là " + labels[item.correctPos]}</div>
+              <p>${esc(q.giaiThich)}</p>
+              <p><strong>📖 Xem lại:</strong> Bài ${esc(q.bai)} – ${esc(unitInfo ? unitInfo.ten : "")}</p>
+            </div>
+          `;
+        } else {
+          const okCount = q.y.filter((st, i) => item.tfSelected[i] === st.dung).length;
+          const allOk = okCount === 4;
+          feedbackHtml += `
+            <div class="feedback ${allOk ? "ok" : "err"}">
+              <div class="feedback-head">${allOk ? "✅ Xuất sắc! Đúng cả 4/4 ý" : "📌 Em làm đúng " + okCount + "/4 ý (" + scoreDSQuestion(okCount).toFixed(2) + " điểm)"}</div>
+              <p><strong>📖 Xem lại:</strong> Bài ${esc(q.bai)} – ${esc(unitInfo ? unitInfo.ten : "")}</p>
+            </div>
+          `;
+        }
+      }
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row-between mb-8">
+            <strong>${esc(practiceSession.title)} · Câu ${idx + 1}/${total}</strong>
+            <button type="button" class="btn btn-outline btn-sm" id="btnQuitPractice">Thoát</button>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="q-meta">
+            <span class="pill pill-forest">Bài ${esc(q.bai)}</span>
+            <span class="pill pill-ocean">${q.phan === 1 ? "Phần I · Nhiều lựa chọn" : "Phần II · Đúng–Sai"}</span>
+            ${q.phan === 1 ? `<span class="pill pill-violet">${esc(LEVEL_LABELS[q.mucDo])}</span>` : ""}
+            <span class="pill pill-amber">Ô ${esc(q.slot)}</span>
+          </div>
+
+          ${bodyHtml}
+          ${feedbackHtml}
+
+          <div class="row-between mt-16" style="padding-top:12px;border-top:1px solid var(--border)">
+            <div>
+              ${(!item.checked && q.phan === 1 && q.goiY) ? `<button type="button" class="btn btn-outline btn-sm" id="btnHint">💡 Gợi ý</button>` : ""}
+            </div>
+            <div class="row-gap">
+              ${item.checked ? `<button type="button" class="btn btn-primary" id="btnNextQ">${idx + 1 < total ? "Câu tiếp theo →" : "Xem tổng kết lượt →"}</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnQuitPractice").addEventListener("click", () => navigate("practice-setup"));
+
+      if (q.phan === 1 && !item.checked) {
+        app.querySelectorAll("[data-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pick = Number(btn.getAttribute("data-opt"));
+            item.selected = pick;
+            item.checked = true;
+            practiceSession.doneCount++;
+            const isOk = pick === item.correctPos;
+            if (isOk) practiceSession.correctCount++;
+            recordQuestionOutcome(q, isOk, isOk ? 1 : 0, 1);
+            renderPracticeRun(app);
+          });
+        });
+      }
+
+      if (q.phan === 2 && !item.checked) {
+        app.querySelectorAll("[data-tf]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-tf"));
+            const val = btn.getAttribute("data-val") === "true";
+            item.tfSelected[i] = val;
+            renderPracticeRun(app);
+          });
+        });
+        const btnCheck = document.getElementById("btnCheckTF");
+        if (btnCheck) {
+          btnCheck.addEventListener("click", () => {
+            if (item.tfSelected.some(v => v === null)) {
+              showToast("⚠️ Em hãy chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra.");
+              return;
+            }
+            item.checked = true;
+            practiceSession.doneCount++;
+            const okCount = q.y.filter((st, i) => item.tfSelected[i] === st.dung).length;
+            const allOk = okCount === 4;
+            if (allOk) practiceSession.correctCount++;
+            recordQuestionOutcome(q, allOk, okCount, 4);
+            renderPracticeRun(app);
+          });
+        }
+      }
+
+      const btnHint = document.getElementById("btnHint");
+      if (btnHint) btnHint.addEventListener("click", () => { item.showHint = true; renderPracticeRun(app); });
+
+      const btnNext = document.getElementById("btnNextQ");
+      if (btnNext) {
+        btnNext.addEventListener("click", () => {
+          if (idx + 1 < total) practiceSession.index++;
+          else practiceSession.finished = true;
+          renderPracticeRun(app);
+          window.scrollTo({top: 0, behavior: "instant"});
+        });
+      }
+    }
+
+    /* =========================================================================
+       6.3 THI THỬ CUỐI KÌ I (CHUẨN MA TRẬN 24 + 4)
+       ========================================================================= */
+    function buildMatrixExam() {
+      const bySlot = {};
+      QUESTION_BANK.forEach(q => {
+        if (!bySlot[q.slot]) bySlot[q.slot] = [];
+        bySlot[q.slot].push(q);
+      });
+
+      const items = [];
+      MATRIX_PART1.forEach((m, idx) => {
+        const pool = bySlot[m.slot] || [];
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        if (chosen) {
+          const order = shuffleArray([0, 1, 2, 3]);
+          items.push({
+            no: idx + 1,
+            phan: 1,
+            qId: chosen.id,
+            order,
+            answer: null,
+            flagged: false
+          });
+        }
+      });
+
+      MATRIX_PART2.forEach((m, idx) => {
+        const pool = bySlot[m.slot] || [];
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        if (chosen) {
+          items.push({
+            no: idx + 1,
+            phan: 2,
+            qId: chosen.id,
+            answer: [null, null, null, null],
+            flagged: false
+          });
+        }
+      });
+
+      return {
+        startedAt: Date.now(),
+        totalSec: CONFIG.THOI_GIAN_PHUT * 60,
+        remainingSec: CONFIG.THOI_GIAN_PHUT * 60,
+        currentIndex: 0,
+        warned5Min: false,
+        answeredCount: 0,
+        items
+      };
+    }
+
+    function startOrResumeExam() {
+      if (!state.activeExam) {
+        state.activeExam = buildMatrixExam();
+        saveState();
+      }
+      navigate("exam");
+    }
+
+    function countExamAnswered(exam) {
+      let c = 0;
+      exam.items.forEach(it => {
+        if (it.phan === 1 && it.answer !== null) c++;
+        if (it.phan === 2 && Array.isArray(it.answer) && it.answer.every(v => v !== null)) c++;
+      });
+      exam.answeredCount = c;
+      return c;
+    }
+
+    function getQuestionById(id) {
+      return QUESTION_BANK.find(q => q.id === id);
+    }
+
+    function renderExam(app) {
+      const exam = state.activeExam;
+      if (!exam || !exam.items.length) { navigate("home"); return; }
+
+      countExamAnswered(exam);
+      const curIdx = exam.currentIndex;
+      const item = exam.items[curIdx];
+      const q = getQuestionById(item.qId);
+      const labels = ["A", "B", "C", "D"];
+
+      let qBody = "";
+      if (item.phan === 1) {
+        const opts = item.order.map(i => q.dapAn[i]);
+        qBody = `
+          <h2 class="q-title">Câu ${item.no} (Phần I): ${esc(q.cauHoi)}</h2>
+          <div class="opt-list">
+            ${opts.map((txt, i) => `
+              <button type="button" class="opt-btn ${item.answer === i ? "selected" : ""}" data-eopt="${i}">
+                <span class="opt-badge">${labels[i]}</span>
+                <span>${esc(txt)}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        qBody = `
+          <h2 class="q-title">Câu ${item.no} (Phần II – Đúng/Sai)</h2>
+          <div class="q-context">${esc(q.dan)}</div>
+          ${q.y.map((st, i) => `
+            <div class="tf-item">
+              <div class="tf-row">
+                <div class="tf-text"><strong>${esc(st.nhan)})</strong> ${esc(st.noiDung)}</div>
+                <div class="tf-actions">
+                  <button type="button" class="tf-choice ${item.answer[i] === true ? "active-true" : ""}" data-etf="${i}" data-val="true">Đúng</button>
+                  <button type="button" class="tf-choice ${item.answer[i] === false ? "active-false" : ""}" data-etf="${i}" data-val="false">Sai</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      const navCells = exam.items.map((it, idx) => {
+        const isAns = it.phan === 1 ? it.answer !== null : it.answer.every(v => v !== null);
+        const tag = it.phan === 1 ? String(it.no) : "II." + it.no;
+        return `<button type="button" class="nav-cell ${idx === curIdx ? "current" : ""} ${isAns ? "answered" : ""} ${it.flagged ? "flagged" : ""}" data-jump="${idx}" aria-label="Đi tới câu ${esc(tag)}">${esc(tag)}</button>`;
+      }).join("");
+
+      app.innerHTML = `
+        <div class="exam-bar">
+          <div>
+            <strong>📝 Thi thử cuối kì I</strong>
+            <div class="text-muted">Đã hoàn thành: <strong>${exam.answeredCount}/${exam.items.length}</strong> câu</div>
+          </div>
+          <div class="row-gap">
+            <span class="timer-pill ${exam.remainingSec <= 300 ? "warn" : ""}" id="examTimer">⏱️ ${esc(formatTime(exam.remainingSec))}</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSubmitExam">Nộp bài</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb-8">
+            <div class="q-meta" style="margin:0">
+              <span class="pill pill-ocean">${item.phan === 1 ? "Phần I · 0,25 điểm" : "Phần II · tối đa 1,00 điểm"}</span>
+              <span class="pill pill-forest">Câu ${curIdx + 1}/${exam.items.length}</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnFlag">${item.flagged ? "🚩 Bỏ đánh dấu" : "🏳️ Đánh dấu xem lại"}</button>
+          </div>
+
+          ${qBody}
+
+          <div class="row-between mt-16" style="padding-top:12px;border-top:1px solid var(--border)">
+            <button type="button" class="btn btn-outline" id="btnPrevExam" ${curIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+            <button type="button" class="btn btn-ocean" id="btnNextExam" ${curIdx === exam.items.length - 1 ? "disabled" : ""}>Câu sau →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <strong>🧭 Bảng điều hướng câu hỏi</strong>
+            <span class="text-muted">Xanh: đã làm · 🚩: xem lại</span>
+          </div>
+          <div class="nav-grid">${navCells}</div>
+        </div>
+      `;
+
+      app.querySelectorAll("[data-eopt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          item.answer = Number(btn.getAttribute("data-eopt"));
+          saveState();
+          renderExam(app);
+        });
+      });
+
+      app.querySelectorAll("[data-etf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-etf"));
+          item.answer[i] = btn.getAttribute("data-val") === "true";
+          saveState();
+          renderExam(app);
+        });
+      });
+
+      app.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          exam.currentIndex = Number(btn.getAttribute("data-jump"));
+          saveState();
+          renderExam(app);
+          window.scrollTo({top: 0, behavior: "instant"});
+        });
+      });
+
+      document.getElementById("btnFlag").addEventListener("click", () => {
+        item.flagged = !item.flagged;
+        saveState();
+        renderExam(app);
+      });
+      document.getElementById("btnPrevExam").addEventListener("click", () => {
+        if (exam.currentIndex > 0) { exam.currentIndex--; saveState(); renderExam(app); window.scrollTo({top: 0, behavior: "instant"}); }
+      });
+      document.getElementById("btnNextExam").addEventListener("click", () => {
+        if (exam.currentIndex < exam.items.length - 1) { exam.currentIndex++; saveState(); renderExam(app); window.scrollTo({top: 0, behavior: "instant"}); }
+      });
+      document.getElementById("btnSubmitExam").addEventListener("click", () => {
+        const missing = exam.items.length - countExamAnswered(exam);
+        const msg = missing > 0
+          ? `Em còn ${missing} câu chưa hoàn thành. Em có chắc chắn muốn nộp bài ngay bây giờ không?`
+          : "Em đã hoàn thành tất cả 28 câu. Xác nhận nộp bài để xem điểm và phân tích chi tiết?";
+        openModal("Xác nhận nộp bài thi thử", msg, () => finishExam(false), "Nộp bài ngay");
+      });
+
+      startExamTicker();
+    }
+
+    function startExamTicker() {
+      if (examTimerId !== null) return;
+      examDeadline = Date.now() + state.activeExam.remainingSec * 1000;
+      examTimerId = setInterval(() => {
+        const exam = state.activeExam;
+        if (!exam || currentView !== "exam") { stopExamTimer(); return; }
+        exam.remainingSec = Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000));
+        if (exam.remainingSec <= 300 && !exam.warned5Min) {
+          exam.warned5Min = true;
+          showToast("⚠️ Còn 5 phút nữa hết giờ làm bài! Em hãy kiểm tra lại các câu chưa làm.");
+        }
+        const tEl = document.getElementById("examTimer");
+        if (tEl) {
+          tEl.textContent = "⏱️ " + formatTime(exam.remainingSec);
+          if (exam.remainingSec <= 300) tEl.classList.add("warn");
+        }
+        if (exam.remainingSec % 5 === 0) saveState();
+        if (exam.remainingSec <= 0) {
+          stopExamTimer();
+          showToast("⏰ Hết giờ! Hệ thống đang tự động nộp bài...");
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function finishExam(autoSubmitted) {
+      stopExamTimer();
+      const exam = state.activeExam;
+      if (!exam) return;
+
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        document.getElementById("modalCancel").click();
+      }
+      let scoreP1 = 0;
+      let scoreP2 = 0;
+      const byLevel = { Biet: { r: 0, t: 0 }, Hieu: { r: 0, t: 0 }, VanDung: { r: 0, t: 0 } };
+      const byChapter = {};
+      CHAPTERS.forEach(c => { byChapter[c.id] = { r: 0, t: 0, ten: c.ten, emoji: c.emoji }; });
+      const byUnit = {};
+      const details = [];
+
+      exam.items.forEach(it => {
+        const q = getQuestionById(it.qId);
+        if (!byUnit[q.bai]) byUnit[q.bai] = { r: 0, t: 0 };
+
+        if (it.phan === 1) {
+          const correctPos = it.order.indexOf(q.dung);
+          const isOk = it.answer === correctPos;
+          if (isOk) scoreP1 += 0.25;
+          byLevel[q.mucDo].t += 1;
+          byLevel[q.mucDo].r += isOk ? 1 : 0;
+          byChapter[q.chuong].t += 1;
+          byChapter[q.chuong].r += isOk ? 1 : 0;
+          byUnit[q.bai].t += 1;
+          byUnit[q.bai].r += isOk ? 1 : 0;
+          recordQuestionOutcome(q, isOk, isOk ? 1 : 0, 1);
+          details.push({ it, q, correctPos, isOk, earned: isOk ? 0.25 : 0 });
+        } else {
+          let okCount = 0;
+          q.y.forEach((st, i) => {
+            const ok = it.answer[i] === st.dung;
+            if (ok) okCount++;
+            byLevel[st.mucDo].t += 1;
+            byLevel[st.mucDo].r += ok ? 1 : 0;
+            byChapter[q.chuong].t += 1;
+            byChapter[q.chuong].r += ok ? 1 : 0;
+            byUnit[q.bai].t += 1;
+            byUnit[q.bai].r += ok ? 1 : 0;
+          });
+          const pts = scoreDSQuestion(okCount);
+          scoreP2 += pts;
+          recordQuestionOutcome(q, okCount === 4, okCount, 4);
+          details.push({ it, q, okCount, isOk: okCount === 4, earned: pts });
+        }
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      const durationSec = Math.max(1, exam.totalSec - Math.max(0, exam.remainingSec));
+      const weakUnits = Object.keys(byUnit)
+        .map(bai => ({
+          bai,
+          ten: UNITS[bai] ? UNITS[bai].ten : bai,
+          pct: byUnit[bai].t ? Math.round((byUnit[bai].r / byUnit[bai].t) * 100) : 0,
+          r: byUnit[bai].r,
+          t: byUnit[bai].t
+        }))
+        .sort((a, b) => a.pct - b.pct)
+        .slice(0, 3);
+
+      lastResult = {
+        date: new Date().toLocaleString("vi-VN"),
+        autoSubmitted,
+        totalScore,
+        scoreP1: Math.round(scoreP1 * 100) / 100,
+        scoreP2: Math.round(scoreP2 * 100) / 100,
+        durationSec,
+        byLevel,
+        byChapter,
+        weakUnits,
+        details
+      };
+
+      state.examHistory.unshift({
+        date: lastResult.date,
+        score: totalScore,
+        p1: lastResult.scoreP1,
+        p2: lastResult.scoreP2,
+        durationSec,
+        weakUnits: weakUnits.map(w => w.bai)
+      });
+      state.examHistory = state.examHistory.slice(0, 20);
+      if (!Array.isArray(state.scoreRecords)) state.scoreRecords = [];
+      state.scoreRecords.unshift({
+        name: state.profile.name || "Học sinh (Chưa nhập tên)",
+        className: state.profile.className || "—",
+        date: lastResult.date,
+        score: totalScore,
+        p1: lastResult.scoreP1,
+        p2: lastResult.scoreP2,
+        durationSec,
+        weakUnits: weakUnits.map(w => w.bai)
+      });
+      state.scoreRecords = state.scoreRecords.slice(0, 100);
+      state.activeExam = null;
+      saveState();
+
+      navigate("result");
+    }
+
+    /* =========================================================================
+       6.4 TRANG KẾT QUẢ & PHÂN TÍCH
+       ========================================================================= */
+    function renderBarRows(rows) {
+      return rows.map(r => {
+        const pct = r.t === 0 ? 0 : Math.round((r.r / r.t) * 100);
+        const color = pct >= 80 ? "var(--forest)" : pct >= 50 ? "var(--ocean)" : "var(--danger)";
+        return `
+          <div class="bar-row">
+            <div class="bar-head"><span>${esc(r.label)}</span><span>${pct}% (${r.r}/${r.t})</span></div>
+            <div class="bar-track"><div class="bar-val" style="width:${pct}%;background:${color}"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderResult(app) {
+      if (!lastResult) { navigate("home"); return; }
+      const r = lastResult;
+      const labels = ["A", "B", "C", "D"];
+
+      const levelRows = [
+        { label: "Biết (16 lệnh)", r: r.byLevel.Biet.r, t: r.byLevel.Biet.t },
+        { label: "Hiểu (12 lệnh)", r: r.byLevel.Hieu.r, t: r.byLevel.Hieu.t },
+        { label: "Vận dụng (12 lệnh)", r: r.byLevel.VanDung.r, t: r.byLevel.VanDung.t }
+      ];
+      const chapRows = CHAPTERS.map(c => ({
+        label: c.emoji + " " + c.ten,
+        r: r.byChapter[c.id].r,
+        t: r.byChapter[c.id].t
+      }));
+
+      const filteredDetails = resultReviewFilter === "wrong" ? r.details.filter(d => !d.isOk) : r.details;
+      const reviewHtml = (filteredDetails.length === 0 ? `<p class="text-muted" style="text-align:center;padding:12px">🎉 Tuyệt vời! Không có câu sai nào trong đề này.</p>` : filteredDetails.map(d => {
+        const q = d.q;
+        if (d.it.phan === 1) {
+          const opts = d.it.order.map(i => q.dapAn[i]);
+          const chosenTxt = d.it.answer === null ? "Bỏ trống" : labels[d.it.answer] + ". " + opts[d.it.answer];
+          const rightTxt = labels[d.correctPos] + ". " + opts[d.correctPos];
+          return `
+            <div class="tf-item ${d.isOk ? "tf-correct" : "tf-wrong"}">
+              <div class="row-between">
+                <strong>Câu ${d.it.no} (Phần I · Bài ${esc(q.bai)} · ${esc(LEVEL_LABELS[q.mucDo])})</strong>
+                <span><strong>${d.isOk ? "✅ +0,25" : "❌ 0,00"}</strong></span>
+              </div>
+              <p style="margin:6px 0">${esc(q.cauHoi)}</p>
+              <div style="font-size:0.92rem">Em chọn: <strong>${esc(chosenTxt)}</strong></div>
+              ${!d.isOk ? `<div style="font-size:0.92rem;color:var(--forest)">Đáp án đúng: <strong>${esc(rightTxt)}</strong></div>` : ""}
+              <div class="text-muted" style="margin-top:4px">${esc(q.giaiThich)}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="tf-item ${d.isOk ? "tf-correct" : ""}">
+            <div class="row-between">
+              <strong>Câu ${d.it.no} (Phần II · Bài ${esc(q.bai)})</strong>
+              <span><strong>${d.okCount}/4 ý · +${d.earned.toFixed(2)} đ</strong></span>
+            </div>
+            <p class="text-muted" style="margin:6px 0">${esc(q.dan)}</p>
+            ${q.y.map((st, i) => {
+              const sel = d.it.answer[i];
+              const ok = sel === st.dung;
+              const selTxt = sel === null ? "Bỏ trống" : (sel ? "Đúng" : "Sai");
+              return `<div style="font-size:0.9rem;margin-top:4px">${ok ? "✅" : "❌"} <strong>${esc(st.nhan)})</strong> ${esc(st.noiDung)} <em>(Em chọn: ${selTxt} · Đáp án: ${st.dung ? "Đúng" : "Sai"})</em> — ${esc(st.giaiThich)}</div>`;
+            }).join("")}
+          </div>
+        `;
+      }).join(""));
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row-between mb-8">
+            <div>
+              <h1 style="margin:0;font-size:1.35rem">🏆 Kết quả thi thử cuối kì I</h1>
+              <div class="text-muted">${esc(state.profile.name || "Học sinh")} ${state.profile.className ? "· Lớp " + esc(state.profile.className) : ""} · ${esc(r.date)}</div>
+            </div>
+            <div class="row-gap no-print">
+              <button type="button" class="btn btn-ocean btn-sm" id="btnShareRes">📤 Chia sẻ cho thầy/cô</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPrintRes">🖨️ In / Lưu PDF</button>
+            </div>
+          </div>
+
+          <div class="score-hero">
+            <div class="score-ring" aria-label="Điểm tổng ${r.totalScore.toFixed(2)} trên 10">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--border)" stroke-width="9"></circle>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="${r.totalScore >= 8 ? "var(--forest)" : r.totalScore >= 5 ? "var(--ocean)" : "var(--danger)"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${Math.round((r.totalScore / 10) * 264)} 264"></circle>
+              </svg>
+              <div class="score-ring-val"><strong>${r.totalScore.toFixed(2)}</strong><span>/ 10 điểm</span></div>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <span class="pill ${r.totalScore >= 8 ? "pill-forest" : r.totalScore >= 5 ? "pill-ocean" : "pill-danger"}">${r.totalScore >= 9 ? "🌟 Xuất sắc" : r.totalScore >= 8 ? "✅ Giỏi" : r.totalScore >= 6.5 ? "👍 Khá" : r.totalScore >= 5 ? "📘 Đạt yêu cầu" : "📌 Cần ôn thêm"}</span>
+              <div style="margin-top:6px;font-weight:700">Đã tự động ghi nhận điểm vào lịch sử & bảng điểm trên máy</div>
+              <div class="text-muted">Phần I: ${r.scoreP1.toFixed(2)}/6,00 · Phần II: ${r.scoreP2.toFixed(2)}/4,00 · Thời gian: ${esc(formatTime(r.durationSec))}</div>
+              ${CONFIG.GOOGLE_FORM_URL ? `<div class="mt-12 no-print"><a class="btn btn-primary btn-sm" href="${esc(CONFIG.GOOGLE_FORM_URL)}" target="_blank" rel="noopener noreferrer">📩 Gửi điểm lên biểu mẫu của thầy/cô</a></div>` : ""}
+            </div>
+          </div>
+
+          <div class="score-grid mt-12">
+            <div class="score-box"><strong>${r.totalScore.toFixed(2)} / 10</strong><span>Tổng điểm</span></div>
+            <div class="score-box"><strong style="color:var(--ocean)">${r.scoreP1.toFixed(2)} / 6</strong><span>Phần I (24 câu)</span></div>
+            <div class="score-box"><strong style="color:var(--violet)">${r.scoreP2.toFixed(2)} / 4</strong><span>Phần II (4 câu Đ/S)</span></div>
+            <div class="score-box"><strong style="color:var(--amber)">${esc(formatTime(r.durationSec))}</strong><span>Thời gian làm</span></div>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:1.08rem">📊 Tỉ lệ đúng theo mức độ</h2>
+            <div class="bar-chart">${renderBarRows(levelRows)}</div>
+          </div>
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:1.08rem">🌿 Tỉ lệ đúng theo 5 chương</h2>
+            <div class="bar-chart">${renderBarRows(chapRows)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.08rem">🎯 3 đơn vị kiến thức cần ôn ngay</h2>
+          ${r.weakUnits.map(w => `
+            <div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--border)">
+              <div><strong>Bài ${esc(w.bai)}</strong> – ${esc(w.ten)} <span class="pill pill-danger">${w.pct}% (${w.r}/${w.t})</span></div>
+              <button type="button" class="btn btn-primary btn-sm no-print" data-train-unit="${esc(w.bai)}">Luyện bài này →</button>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <div class="row-between mb-8">
+            <h2 style="margin:0;font-size:1.08rem">🔍 Xem lại chi tiết 28 câu</h2>
+            <div class="seg-tabs no-print">
+              <button type="button" class="seg-tab ${resultReviewFilter === "all" ? "active" : ""}" id="tabRevAll">Tất cả (28)</button>
+              <button type="button" class="seg-tab ${resultReviewFilter === "wrong" ? "active" : ""}" id="tabRevWrong">Chỉ câu sai (${r.details.filter(d => !d.isOk).length})</button>
+            </div>
+            <div class="row-gap no-print">
+              <button type="button" class="btn btn-primary btn-sm" id="btnRetryExam">🔁 Thi đề mới</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnResHome">🏠 Trang chủ</button>
+            </div>
+          </div>
+          ${reviewHtml}
+        </div>
+      `;
+
+      document.getElementById("tabRevAll").addEventListener("click", () => { resultReviewFilter = "all"; renderResult(app); });
+      document.getElementById("tabRevWrong").addEventListener("click", () => { resultReviewFilter = "wrong"; renderResult(app); });
+            document.getElementById("btnPrintRes").addEventListener("click", () => window.print());
+      document.getElementById("btnResHome").addEventListener("click", () => navigate("home"));
+      document.getElementById("btnRetryExam").addEventListener("click", startOrResumeExam);
+      document.getElementById("btnShareRes").addEventListener("click", () => {
+        const weakTxt = r.weakUnits.map(w => `Bài ${w.bai} (${w.pct}%)`).join(", ");
+        const shareText =
+          `KẾT QUẢ THI THỬ CÔNG NGHỆ 12 (CUỐI KÌ I)\n` +
+          `- Học sinh: ${state.profile.name || "(Chưa nhập)"} | Lớp: ${state.profile.className || "(Chưa nhập)"}\n` +
+          `- Điểm: ${r.totalScore.toFixed(2)}/10 (Phần I: ${r.scoreP1.toFixed(2)}/6; Phần II: ${r.scoreP2.toFixed(2)}/4)\n` +
+          `- Thời gian làm: ${formatTime(r.durationSec)}\n` +
+          `- Nội dung cần ôn thêm: ${weakTxt}`;
+        if (navigator.share) {
+          navigator.share({ title: CONFIG.TEN_BAI_ON, text: shareText }).catch(() => copyTextFallback(shareText));
+        } else {
+          copyTextFallback(shareText);
+        }
+      });
+
+      app.querySelectorAll("[data-train-unit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const bai = btn.getAttribute("data-train-unit");
+          const pool = QUESTION_BANK.filter(q => q.bai === bai);
+          startPracticeWithQuestions(pool, "all", "Ôn tập Bài " + bai);
+        });
+      });
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("📋 Đã sao chép kết quả! Em có thể dán gửi cho thầy/cô qua Zalo.");
+        }).catch(() => legacyCopy(text));
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋 Đã sao chép kết quả để gửi thầy/cô!");
+      } catch (e) {
+        showToast("Không thể tự động sao chép trên trình duyệt này.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       6.5 ÔN LẠI CÂU SAI
+       ========================================================================= */
+    function renderWrongList(app) {
+      const ids = Object.keys(state.wrongBank);
+      const questions = ids.map(getQuestionById).filter(Boolean);
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row-between mb-8">
+            <h1 style="margin:0;font-size:1.3rem">🔁 Ôn lại câu sai (${questions.length})</h1>
+            <button type="button" class="btn btn-outline btn-sm" id="btnWrongHome">← Trang chủ</button>
+          </div>
+          <p class="text-muted">Mỗi câu từng làm sai sẽ lưu tại đây. Khi em làm đúng <strong>2 lần liên tiếp</strong>, hệ thống sẽ tự động xóa câu đó khỏi danh sách.</p>
+          ${questions.length === 0 ? `
+            <div style="text-align:center;padding:24px 8px">
+              <div style="font-size:2.2rem">🌟</div>
+              <p><strong>Tuyệt vời! Hiện không có câu sai nào cần ôn lại.</strong></p>
+              <button type="button" class="btn btn-primary" id="btnGoPractice">Đi luyện tập ngay</button>
+            </div>
+          ` : `
+            <div class="mt-12 mb-8">
+              <button type="button" class="btn btn-danger" id="btnStartWrong">▶ Luyện lại toàn bộ ${questions.length} câu sai</button>
+            </div>
+            <div>
+              ${questions.map(q => {
+                const info = state.wrongBank[q.id];
+                const preview = q.phan === 1 ? q.cauHoi : q.dan;
+                return `
+                  <div class="tf-item">
+                    <div class="row-between">
+                      <span class="pill pill-forest">Bài ${esc(q.bai)} · Ô ${esc(q.slot)}</span>
+                      <span class="pill pill-amber">Chuỗi đúng: ${info.streak}/2</span>
+                    </div>
+                    <p style="margin:6px 0 0">${esc(preview.slice(0, 140))}${preview.length > 140 ? "…" : ""}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById("btnWrongHome").addEventListener("click", () => navigate("home"));
+      const btnGo = document.getElementById("btnGoPractice");
+      if (btnGo) btnGo.addEventListener("click", () => navigate("practice-setup"));
+      const btnRun = document.getElementById("btnStartWrong");
+      if (btnRun) btnRun.addEventListener("click", () => startPracticeWithQuestions(questions, "all", "Ôn lại câu sai"));
+    }
+
+    /* =========================================================================
+       6.6 TIẾN ĐỘ CỦA EM
+       ========================================================================= */
+    function renderProgress(app) {
+      const chapHtml = CHAPTERS.map(ch => {
+        const unitsInChap = Object.keys(UNITS).filter(k => UNITS[k].chuong === ch.id);
+        const rows = unitsInChap.map(k => {
+          const st = state.unitStats[k] || { right: 0, total: 0 };
+          const pct = st.total === 0 ? 0 : Math.round((st.right / st.total) * 100);
+          const color = st.total === 0 ? "var(--border)" : (pct >= 80 ? "var(--forest)" : pct >= 50 ? "var(--ocean)" : "var(--danger)");
+          const status = st.total === 0 ? "Chưa luyện" : (pct >= 80 ? "Vững" : pct >= 50 ? "Khá" : "Cần ôn");
+          return `
+            <div class="bar-row" style="margin-bottom:10px">
+              <div class="bar-head">
+                <span>Bài ${esc(k)} – ${esc(UNITS[k].ten)}</span>
+                <span>${st.total === 0 ? "Chưa luyện" : pct + "% (" + status + ")"}</span>
+              </div>
+              <div class="bar-track"><div class="bar-val" style="width:${st.total === 0 ? 0 : pct}%;background:${color}"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:1.06rem">${esc(ch.emoji + " " + ch.ten)}</h2>
+            ${rows}
+          </div>
+        `;
+      }).join("");
+
+      const records = (state.scoreRecords && state.scoreRecords.length) ? state.scoreRecords : state.examHistory;
+      const histHtml = records.length === 0
+        ? `<p class="text-muted">Chưa có lượt thi thử nào trên máy này.</p>`
+        : `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Họ và tên</th><th>Lớp</th><th>Tổng điểm</th><th>Phần I</th><th>Phần II</th><th>Thời lượng</th><th>Thời điểm nộp</th></tr></thead>
+              <tbody>
+                ${records.map(h => `
+                  <tr>
+                    <td><strong>${esc(h.name || state.profile.name || "Học sinh")}</strong></td>
+                    <td>${esc(h.className || state.profile.className || "—")}</td>
+                    <td><strong style="color:var(--forest)">${h.score.toFixed(2)}</strong></td>
+                    <td>${h.p1.toFixed(2)}</td>
+                    <td>${h.p2.toFixed(2)}</td>
+                    <td>${esc(formatTime(h.durationSec))}</td>
+                    <td>${esc(h.date)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row-between mb-8">
+            <h1 style="margin:0;font-size:1.3rem">📊 Tiến độ của em (5 chương · 16 bài)</h1>
+            <button type="button" class="btn btn-outline btn-sm" id="btnProgHome">← Trang chủ</button>
+          </div>
+          <p class="text-muted">Tỉ lệ nắm vững tổng thể: <strong>${computeOverallMastery()}%</strong> · Dữ liệu chỉ lưu cục bộ trên thiết bị này.</p>
+          <div class="mt-12">
+            <button type="button" class="btn btn-danger btn-sm" id="btnResetData">🗑️ Xóa dữ liệu trên máy này</button>
+          </div>
+        </div>
+
+        ${chapHtml}
+
+        <div class="card">
+          <div class="row-between mb-8">
+            <h2 style="margin:0;font-size:1.08rem">📋 Bảng ghi nhận điểm học sinh (${(state.scoreRecords || []).length} lượt)</h2>
+            <button type="button" class="btn btn-ocean btn-sm" id="btnExportCSV">📥 Xuất bảng điểm CSV</button>
+          </div>
+          ${histHtml}
+        </div>
+      `;
+
+      document.getElementById("btnProgHome").addEventListener("click", () => navigate("home"));
+      document.getElementById("btnExportCSV").addEventListener("click", exportScoreCSV);
+      document.getElementById("btnResetData").addEventListener("click", () => {
+        openModal(
+          "Xóa toàn bộ dữ liệu học tập?",
+          "Hồ sơ, lịch sử thi thử, tiến độ 16 bài và danh sách câu sai trên máy này sẽ bị xóa vĩnh viễn.",
+          () => {
+            state = defaultState();
+            saveState();
+            applyTheme();
+            renderProgress(app);
+            showToast("🗑️ Đã xóa sạch dữ liệu trên máy này.");
+          },
+          "Xóa dữ liệu"
+        );
+      });
+    }
+
+    /* =========================================================================
+       6.7 CHẾ ĐỘ KIỂM TRA CHO GIÁO VIÊN (?debug=1)
+       ========================================================================= */
+    function renderDebug(app) {
+      const v = validateBank();
+      const allSlots = MATRIX_PART1.map(m => ({ slot: m.slot, phan: "Phần I", bai: m.bai, mucDo: m.mucDo }))
+        .concat(MATRIX_PART2.map(m => ({ slot: m.slot, phan: "Phần II", bai: m.bai, mucDo: "B/H/VD/VD" })));
+
+      const needVerify = QUESTION_BANK.filter(q => q.canXacMinh);
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row-between mb-8">
+            <h1 style="margin:0;font-size:1.25rem">🔧 Chế độ kiểm tra ngân hàng (Giáo viên)</h1>
+            <button type="button" class="btn btn-outline btn-sm" id="btnDbgHome">← Về giao diện học sinh</button>
+          </div>
+          <div class="feedback ${v.ok ? "ok" : "err"}">
+            <div class="feedback-head">${v.ok ? "✅ Hợp lệ 100% theo ma trận chuẩn (24 + 4 ô)" : "❌ Phát hiện lỗi cấu trúc ngân hàng"}</div>
+            <p>Phần I: ${v.p1Counts.Biet} Biết · ${v.p1Counts.Hieu} Hiểu · ${v.p1Counts.VanDung} Vận dụng | Phần II: ${v.p2Counts.Biet} Biết · ${v.p2Counts.Hieu} Hiểu · ${v.p2Counts.VanDung} Vận dụng</p>
+            <p>Quy tắc chấm Đúng–Sai hiện tại: <strong>${esc(CONFIG.CHAM_DUNG_SAI)}</strong> · Tổng câu trong kho: <strong>${QUESTION_BANK.length}</strong></p>
+            ${v.errors.length ? "<ul>" + v.errors.map(e => `<li>${esc(e)}</li>`).join("") + "</ul>" : ""}
+            ${v.warnings.length ? "<p><strong>Lưu ý:</strong> " + v.warnings.map(esc).join("; ") + "</p>" : ""}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb-8">
+            <h2 style="margin:0;font-size:1.05rem">⚙️ Cấu hình nhanh & Chạy thử học sinh</h2>
+            <button type="button" class="btn btn-ocean btn-sm" id="btnRunDemoStudent">🧪 Chạy thử 1 học sinh (có ghi nhận điểm)</button>
+          </div>
+          <div class="filter-grid">
+            <div>
+              <label class="field-label" for="cfgGV">Giáo viên / Tổ</label>
+              <input type="text" id="cfgGV" value="${esc(CONFIG.GIAO_VIEN)}">
+            </div>
+            <div>
+              <label class="field-label" for="cfgTruong">Trường</label>
+              <input type="text" id="cfgTruong" value="${esc(CONFIG.TRUONG)}">
+            </div>
+            <div>
+              <label class="field-label" for="cfgTime">Thời gian thi thử (phút)</label>
+              <select id="cfgTime">
+                <option value="30" ${Number(CONFIG.THOI_GIAN_PHUT) === 30 ? "selected" : ""}>30 phút</option>
+                <option value="45" ${Number(CONFIG.THOI_GIAN_PHUT) === 45 ? "selected" : ""}>45 phút (Chuẩn)</option>
+                <option value="50" ${Number(CONFIG.THOI_GIAN_PHUT) === 50 ? "selected" : ""}>50 phút</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cfgMode">Quy tắc chấm Đúng–Sai</label>
+              <select id="cfgMode">
+                <option value="bac-thang" ${CONFIG.CHAM_DUNG_SAI === "bac-thang" ? "selected" : ""}>Bậc thang 2025 (0,10 / 0,25 / 0,50 / 1,00)</option>
+                <option value="tung-y" ${CONFIG.CHAM_DUNG_SAI === "tung-y" ? "selected" : ""}>Từng ý (0,25 điểm mỗi ý)</option>
+              </select>
+            </div>
+            <div style="grid-column: 1 / -1">
+              <label class="field-label" for="cfgFormUrl">Link Google Form nhận điểm (tùy chọn, để trống nếu chỉ lưu trên máy)</label>
+              <input type="text" id="cfgFormUrl" placeholder="https://docs.google.com/forms/d/e/..." value="${esc(CONFIG.GOOGLE_FORM_URL || "")}">
+            </div>
+          </div>
+          <div class="row-gap mt-12">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveCfg">💾 Áp dụng cấu hình</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportCSVDbg">📥 Xuất bảng điểm CSV (${(state.scoreRecords || []).length})</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.05rem">📋 Bảng đếm biến thể theo từng ô ma trận</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ô</th><th>Phần</th><th>Bài</th><th>Mức độ</th><th>Số biến thể</th><th>Danh sách id</th></tr></thead>
+              <tbody>
+                ${allSlots.map(s => {
+                  const list = v.bySlot[s.slot] || [];
+                  return `<tr><td><strong>${esc(s.slot)}</strong></td><td>${esc(s.phan)}</td><td>${esc(s.bai)}</td><td>${esc(s.mucDo)}</td><td>${list.length}</td><td>${esc(list.map(x => x.id).join(", "))}</td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.05rem">⚠️ Câu đánh dấu cần giáo viên xác minh (${needVerify.length})</h2>
+          ${needVerify.length === 0 ? `<p class="text-muted">Không có câu nào bị gắn cờ canXacMinh.</p>` : needVerify.map(q => `<p><strong>${esc(q.id)}</strong> (Bài ${esc(q.bai)}): ${esc(q.ghiChuGV)}</p>`).join("")}
+        </div>
+      `;
+      document.getElementById("btnDbgHome").addEventListener("click", () => navigate("home"));
+      document.getElementById("btnRunDemoStudent").addEventListener("click", runStudentSimulation);
+      document.getElementById("btnExportCSVDbg").addEventListener("click", exportScoreCSV);
+      document.getElementById("btnSaveCfg").addEventListener("click", () => {
+        state.configOverrides = {
+          GIAO_VIEN: document.getElementById("cfgGV").value.trim() || CONFIG.GIAO_VIEN,
+          TRUONG: document.getElementById("cfgTruong").value.trim() || CONFIG.TRUONG,
+          THOI_GIAN_PHUT: Number(document.getElementById("cfgTime").value) || 45,
+          CHAM_DUNG_SAI: document.getElementById("cfgMode").value,
+          GOOGLE_FORM_URL: document.getElementById("cfgFormUrl").value.trim()
+        };
+        applyConfigOverrides();
+        saveState();
+        renderDebug(app);
+        showToast("✅ Đã áp dụng cấu hình mới!");
+      });
+    }
+
+    /* =========================================================================
+       KHỞI TẠO
+       ========================================================================= */
+    function init() {
+      applyConfigOverrides();
+      applyTheme();
+      applyFontSize();
+      document.getElementById("btnTheme").addEventListener("click", toggleTheme);
+      document.getElementById("btnFontSize").addEventListener("click", toggleFontSize);
+      document.addEventListener("keydown", e => {
+        if (document.getElementById("modalBackdrop").classList.contains("open")) return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+        if (currentView === "exam" && state.activeExam) {
+          const curItem = state.activeExam.items[state.activeExam.currentIndex];
+          const k = e.key.toLowerCase();
+          if (e.key === "ArrowLeft" && state.activeExam.currentIndex > 0) { state.activeExam.currentIndex--; saveState(); render(); }
+          else if (e.key === "ArrowRight" && state.activeExam.currentIndex < state.activeExam.items.length - 1) { state.activeExam.currentIndex++; saveState(); render(); }
+          else if (curItem && curItem.phan === 1 && ["1","2","3","4","a","b","c","d"].includes(k)) {
+            const idxMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+            curItem.answer = idxMap[k];
+            saveState();
+            render();
+          }
+        }
+      });
+      document.getElementById("btnHomeLogo").addEventListener("click", () => navigate("home"));
+      document.getElementById("btnHomeTop").addEventListener("click", () => navigate("home"));
+
+      window.addEventListener("pagehide", stopExamTimer);
+      window.addEventListener("pageshow", () => {
+        if (currentView === "exam" && state.activeExam) startExamTicker();
+      });
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("debug") === "1") {
+        currentView = "debug";
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
