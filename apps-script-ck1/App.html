@@ -20,11 +20,8 @@
     .muted { color:var(--muted); font-size:.9rem; }
     .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
     .gap { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    .cls-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
-    .cls-btn { min-height:50px; border-radius:12px; border:2px solid var(--border); background:#fff; font-size:1.05rem; font-weight:800; cursor:pointer; }
-    .cls-btn.on { border-color:var(--forest); background:var(--forest-bg); color:var(--forest); }
     label { display:block; font-size:.88rem; font-weight:700; color:var(--muted); margin:10px 0 4px; }
-    input { width:100%; min-height:48px; padding:10px 14px; font-size:1.1rem; font-weight:700; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text); }
+    input, select { width:100%; min-height:48px; padding:10px 14px; font-size:1.1rem; font-weight:700; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text); }
     .btn { min-height:46px; padding:10px 16px; border-radius:10px; border:1.5px solid transparent; font-size:.96rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
     .btn:disabled { opacity:.55; cursor:not-allowed; }
     .btn-primary { background:var(--forest); color:#fff; }
@@ -57,7 +54,6 @@
   <script>
     "use strict";
     const SESS_KEY = "cn12_cccd4_session";
-    let selClass = "12A7";
     let sessionToken = "";
     let student = null;
     let assignments = [];
@@ -69,7 +65,6 @@
     let syncTxt = "✓ Đã lưu";
     let lastRes = null;
     let showWrongReview = false;
-    let loginErr = "";
 
     function esc(s) { return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function fmtClock(sec) { const s=Math.max(0,Math.floor(sec)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
@@ -80,44 +75,59 @@
       stopTimer();
       document.getElementById("root").innerHTML = `
         <div class="card hero">
-          <h1>📝 Làm bài ghi điểm · Công nghệ 12</h1>
-          <div style="opacity:.92;font-size:.92rem">Chọn lớp, nhập số thứ tự và 4 số cuối căn cước để vào làm bài</div>
+          <h1>Ôn tập cuối kì I · Công nghệ 12</h1>
         </div>
-        <div class="card">
-          <label>1. Chọn lớp của em</label>
-          <div class="cls-grid">
-            <button type="button" class="cls-btn ${selClass==="12A7"?"on":""}" id="c12A7">Lớp 12A7</button>
-            <button type="button" class="cls-btn ${selClass==="12A8"?"on":""}" id="c12A8">Lớp 12A8</button>
-          </div>
-          <label for="inpSTT">2. Số thứ tự trong lớp (ví dụ: 7 hoặc 07)</label>
-          <input type="text" id="inpSTT" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Nhập số thứ tự" autocomplete="off">
-          <label for="inpPin">3. 4 số cuối căn cước (giữ đủ số 0 ở đầu, ví dụ 0017)</label>
-          <input type="password" id="inpPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off">
-          ${loginErr ? `<div class="pill p-err" style="margin-top:10px;display:inline-block">❌ ${esc(loginErr)}</div>` : ""}
-          <div style="margin-top:14px">
-            <button type="button" class="btn btn-primary" style="width:100%" id="btnGo">▶ Vào làm bài</button>
-          </div>
-        </div>
+        <form class="card" id="loginForm">
+          <label for="inpClass">Lớp</label>
+          <select id="inpClass" required>
+            <option value="">Chọn lớp</option>
+            <option value="12A7">12A7</option>
+            <option value="12A8">12A8</option>
+          </select>
+          <label for="inpSTT">Số thứ tự trong lớp</label>
+          <input type="text" id="inpSTT" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          <label for="inpPin">4 số cuối căn cước công dân</label>
+          <input type="password" id="inpPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+          <p id="loginError" class="p-err" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px" id="btnGo">Vào làm bài</button>
+        </form>
       `;
-      document.getElementById("c12A7").onclick = () => { selClass="12A7"; renderLogin(); };
-      document.getElementById("c12A8").onclick = () => { selClass="12A8"; renderLogin(); };
-      document.getElementById("btnGo").onclick = () => {
+      const form = document.getElementById("loginForm");
+      const btn = document.getElementById("btnGo");
+      const error = document.getElementById("loginError");
+      const pinField = document.getElementById("inpPin");
+      function reportError(message) {
+        error.textContent = message;
+        error.hidden = false;
+        btn.disabled = false;
+        btn.textContent = "Vào làm bài";
+        pinField.focus();
+      }
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (btn.disabled) return;
+
+        const lop = document.getElementById("inpClass").value;
         const stt = document.getElementById("inpSTT").value;
-        const pin = document.getElementById("inpPin").value;
-        const b = document.getElementById("btnGo");
-        b.disabled = true; b.textContent = "Đang xác minh...";
+        const pin = pinField.value;
+        pinField.value = "";
+        error.hidden = true;
+        btn.disabled = true;
+        btn.textContent = "Đang xác minh…";
         google.script.run
           .withSuccessHandler(res => {
-            if (!res || !res.ok) { loginErr = (res && res.error) || "Thông tin chưa khớp, em kiểm tra lại lớp, số thứ tự và 4 số đã nhập"; renderLogin(); return; }
-            loginErr = "";
+            if (!res || !res.ok) {
+              reportError((res && res.error) || "Thông tin chưa khớp. Em hãy kiểm tra lại.");
+              return;
+            }
             saveTok(res.sessionToken);
             student = res.student;
             assignments = res.assignments || [];
             renderReady();
           })
-          .withFailureHandler(() => { loginErr = "Lỗi kết nối máy chủ. Em thử lại nhé."; renderLogin(); })
-          .apiDangNhapCCCD4(selClass, stt, pin);
-      };
+          .withFailureHandler(() => reportError("Mất kết nối. Em hãy nhập lại 4 số cuối và thử lại."))
+          .apiDangNhapCCCD4(lop, stt, pin);
+      });
     }
 
     function logout() {
@@ -147,12 +157,12 @@
           <div class="row">
             <div>
               <h1>${esc(student.hoTen)} – Lớp ${esc(student.lop)}</h1>
-              <div style="opacity:.9;font-size:.88rem">STT: ${esc(student.stt)} · Giờ vào: ${esc(student.gioVao)}</div>
+              <div style="opacity:.9;font-size:.88rem">STT ${esc(student.stt)}</div>
             </div>
             <button type="button" class="btn btn-danger btn-sm" id="btnOut">Thoát</button>
           </div>
         </div>
-        ${cards}
+        ${cards || `<p class="card">Lớp em chưa có bài được giao.</p>`}
       `;
       document.getElementById("btnOut").onclick = logout;
       document.querySelectorAll("[data-st]").forEach(b => {
@@ -274,7 +284,6 @@
         <div class="card hero">
           <div class="pill p-ok" style="margin-bottom:6px">✅ Đã lưu điểm</div>
           <h1>Điểm của em: ${Number(r.tongDiem).toFixed(2)} / 10</h1>
-          <div>${esc(student.hoTen)} – Lớp ${esc(student.lop)} · Mã lượt: ${esc(r.maLuot)}</div>
         </div>
         <div class="card">
           <p><strong>Phần I:</strong> ${Number(r.diemP1).toFixed(2)}/6,00 &nbsp;|&nbsp; <strong>Phần II:</strong> ${Number(r.diemP2).toFixed(2)}/4,00 &nbsp;|&nbsp; <strong>Thời lượng:</strong> ${esc(r.thoiLuong || "")} (${esc(r.hinhThuc)})</p>
