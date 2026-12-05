@@ -805,6 +805,7 @@
       CHAM_DUNG_SAI: "bac-thang", // "bac-thang" (0.10/0.25/0.50/1.00) hoặc "tung-y" (0.25 mỗi ý)
       GITHUB_USER: "vvbhaidocbinhkieucailay-lang",
       GITHUB_REPO: "on-tap-cong-nghe-12",
+      ASSIGNMENT_WEB_APP_URL: "",
       GOOGLE_FORM_URL: "" // (Tùy chọn) Dán link Google Form nộp điểm của giáo viên
     };
 
@@ -1773,7 +1774,9 @@
           <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
           <p>Bám sát chuẩn ma trận 28 câu (24 Nhiều lựa chọn + 4 Đúng–Sai) · Bối cảnh thực tiễn ${esc(CONFIG.DIA_PHUONG)}.</p>
           <div class="home-actions">
-            <button type="button" class="btn" id="cardPractice">Luyện tập theo bài</button>
+            <button type="button" class="btn" id="cardAssigned">Làm bài ghi điểm</button>
+            <a class="btn" href="https://docs.google.com/spreadsheets/d/1IlBIWfGgl9aji76LntH2-1izDxX5XnXaqcMKCQu4ykA/edit">Lịch sử làm bài (giáo viên)</a>
+            <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
             <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : "Thi thử " + CONFIG.THOI_GIAN_PHUT + " phút"}</button>
           </div>
           <div class="hero-stats">
@@ -1831,6 +1834,10 @@
         syncProfile();
         showToast("✅ Đã lưu thông tin học sinh trên máy này.");
       });
+      document.getElementById("cardAssigned").onclick = () => {
+        if (CONFIG.ASSIGNMENT_WEB_APP_URL) location.assign(CONFIG.ASSIGNMENT_WEB_APP_URL);
+        else showToast("Thầy chưa mở bài ghi điểm. Em có thể chọn Ôn tập tự do.");
+      };
       document.getElementById("cardPractice").addEventListener("click", () => navigate("practice-setup"));
       document.getElementById("cardExam").addEventListener("click", startOrResumeExam);
       document.getElementById("cardWrong").addEventListener("click", () => navigate("wrong"));
@@ -2965,7 +2972,8 @@
           TRUONG: document.getElementById("cfgTruong").value.trim() || CONFIG.TRUONG,
           THOI_GIAN_PHUT: Number(document.getElementById("cfgTime").value) || 45,
           CHAM_DUNG_SAI: document.getElementById("cfgMode").value,
-          GOOGLE_FORM_URL: document.getElementById("cfgFormUrl").value.trim()
+          ASSIGNMENT_WEB_APP_URL: "",
+      GOOGLE_FORM_URL: document.getElementById("cfgFormUrl").value.trim()
         };
         applyConfigOverrides();
         saveState();
