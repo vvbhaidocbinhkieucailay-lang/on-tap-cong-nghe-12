@@ -203,14 +203,15 @@
       font-size: 0.96rem;
     }
 
-    /* Profile Form */
+    .entry-card { max-width: 700px; margin: 0 auto; }
+    .entry-error { color: var(--danger); margin-bottom: 0; }
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
     @media (min-width: 600px) {
-      .form-grid { grid-template-columns: 1.6fr 0.8fr auto; align-items: end; }
+      .form-grid { grid-template-columns: 1fr 1fr 1.4fr; align-items: end; }
     }
     label.field-label {
       display: block;
@@ -219,7 +220,7 @@
       color: var(--muted);
       margin-bottom: 4px;
     }
-    input[type="text"], select {
+    input[type="text"], input[type="password"], select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -230,7 +231,7 @@
       font-size: 1rem;
       font-family: inherit;
     }
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
       outline: 2px solid var(--ocean);
       outline-offset: 1px;
       border-color: var(--ocean);
@@ -772,9 +773,7 @@
       NGUON_MA_TRAN: "Ma trận đề kiểm tra cuối kì I, kèm Công văn số 471/SGDĐT-GDPT",
       CHAM_DUNG_SAI: "bac-thang", // "bac-thang" (0.10/0.25/0.50/1.00) hoặc "tung-y" (0.25 mỗi ý)
       GITHUB_USER: "vvbhaidocbinhkieucailay-lang",
-      GITHUB_REPO: "on-tap-cong-nghe-12",
-      ASSIGNMENT_WEB_APP_URL: "",
-      GOOGLE_FORM_URL: "" // (Tùy chọn) Dán link Google Form nộp điểm của giáo viên
+      GITHUB_REPO: "on-tap-cong-nghe-12"
     };
 
     /* =========================================================================
@@ -1342,7 +1341,8 @@
        TIỆN ÍCH AN TOÀN, BỘ NHỚ & KIỂM ĐỊNH NGÂN HÀNG
        ========================================================================= */
     const STORAGE_KEY = "cn12_hk1_review_v1";
-    let memoryStore = null;
+    const memoryStore = new Map();
+    const studentClasses = ["12A7", "12A8"];
 
     function esc(str) {
       return String(str == null ? "" : str)
@@ -1355,7 +1355,6 @@
 
     function defaultState() {
       return {
-        profile: { name: "", className: "" },
         theme: null,
         unitStats: {},    // { "1.1": { right: 0, total: 0 } }
         wrongBank: {},    // { "C1-v1": { streak: 0, lastWrong: ts } }
@@ -1367,23 +1366,23 @@
       };
     }
 
-    function loadState() {
+    function loadState(key) {
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const raw = window.localStorage.getItem(key);
         if (raw) {
           const parsed = JSON.parse(raw);
           return Object.assign(defaultState(), parsed);
         }
       } catch (e) {
-        if (memoryStore) return memoryStore;
+        // Trình duyệt có thể từ chối lưu dữ liệu.
       }
-      return memoryStore || defaultState();
+      return memoryStore.get(key) || defaultState();
     }
 
     function saveState() {
-      memoryStore = state;
+      memoryStore.set(activeStorageKey, state);
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        window.localStorage.setItem(activeStorageKey, JSON.stringify(state));
       } catch (e) {
         // Bỏ qua khi localStorage bị chặn, dùng memoryStore
       }
@@ -1524,7 +1523,10 @@
     /* =========================================================================
        TRẠNG THÁI ỨNG DỤNG & ĐIỀU HƯỚNG
        ========================================================================= */
-    let state = loadState();
+    const defaultConfig = { ...CONFIG };
+    let activeStorageKey = STORAGE_KEY;
+    let state = loadState(activeStorageKey);
+    let student = null;
     let currentView = "home";
     let practiceSession = null;
     let examTimerId = null;
@@ -1534,10 +1536,10 @@
     let practiceFilter = { chuong: "all", bai: "all", mucDo: "all", phan: "all", soCau: "all" };
 
     function applyConfigOverrides() {
-      if (state.configOverrides && typeof state.configOverrides === "object") {
-        const overrides = { ...state.configOverrides };
-        delete overrides.ASSIGNMENT_WEB_APP_URL;
-        Object.assign(CONFIG, overrides);
+      Object.assign(CONFIG, defaultConfig);
+      const overrides = state.configOverrides || {};
+      for (const key of ["GIAO_VIEN", "TRUONG", "THOI_GIAN_PHUT", "CHAM_DUNG_SAI"]) {
+        if (Object.prototype.hasOwnProperty.call(overrides, key)) CONFIG[key] = overrides[key];
       }
     }
 
@@ -1560,12 +1562,12 @@
         showToast("Chưa có lượt điểm nào được ghi nhận để xuất.");
         return;
       }
-      const header = ["STT", "Họ và tên", "Lớp", "Tổng điểm (/10)", "Phần I (/6)", "Phần II (/4)", "Thời gian làm", "Bài cần ôn nhất", "Thời điểm nộp"];
+      const header = ["Lượt", "Số thứ tự trong lớp", "Lớp", "Tổng điểm (/10)", "Phần I (/6)", "Phần II (/4)", "Thời gian làm", "Bài cần ôn nhất", "Thời điểm nộp"];
       const lines = [header.join(",")];
       rows.forEach((rec, i) => {
         const vals = [
           i + 1,
-          rec.name || "Chưa nhập",
+          rec.studentNumber || "",
           rec.className || "",
           rec.score.toFixed(2),
           rec.p1.toFixed(2),
@@ -1589,8 +1591,6 @@
     }
 
     function runStudentSimulation() {
-      state.profile.name = state.profile.name || "Nguyễn Minh Anh (Thử nghiệm)";
-      state.profile.className = state.profile.className || "12A1";
       const exam = buildMatrixExam();
       // Mô phỏng học sinh làm đúng 21/24 câu Phần I và các mức 4/4, 3/4, 2/4, 4/4 ở Phần II
       const wrongP1Indices = new Set([7, 13, 22]); // 3 câu vận dụng làm nhầm
@@ -1694,7 +1694,8 @@
        ========================================================================= */
     function render(opts) {
       const app = document.getElementById("app");
-      if (currentView === "home") renderHome(app);
+      if (!student && currentView !== "debug" && !(currentView === "result" && lastResult)) renderEntry(app);
+      else if (currentView === "home") renderHome(app);
       else if (currentView === "practice-setup") renderPracticeSetup(app);
       else if (currentView === "practice-run") renderPracticeRun(app);
       else if (currentView === "exam") renderExam(app);
@@ -1717,6 +1718,76 @@
     /* =========================================================================
        6.1 MÀN HÌNH CHÀO
        ========================================================================= */
+    function renderEntry(app) {
+      app.innerHTML = `
+        <section class="card entry-card">
+          <h1>Ôn tập cuối kì I</h1>
+          <p class="text-muted">Công nghệ 12 · Lâm nghiệp và Thủy sản</p>
+          <form id="studentEntry">
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="entryClass">Lớp</label>
+                <select id="entryClass" required>
+                  <option value="">Chọn lớp</option>
+                  ${studentClasses.map(lop => `<option value="${lop}">${lop}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="entryNumber">Số thứ tự trong lớp</label>
+                <input id="entryNumber" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Ví dụ 07" autocomplete="off" required>
+              </div>
+              <div>
+                <label class="field-label" for="entryCode">4 số cuối căn cước công dân</label>
+                <input id="entryCode" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+              </div>
+            </div>
+            <p id="entryError" role="alert" class="entry-error" hidden></p>
+            <button type="submit" class="btn btn-primary mt-12">Vào ôn tập</button>
+          </form>
+          <p class="text-muted mt-12">Điểm lưu trên thiết bị này. Trang chỉ kiểm tra định dạng và không lưu số căn cước.</p>
+        </section>
+      `;
+
+      document.getElementById("studentEntry").addEventListener("submit", event => {
+        event.preventDefault();
+        const classField = document.getElementById("entryClass");
+        const numberField = document.getElementById("entryNumber");
+        const codeField = document.getElementById("entryCode");
+        const className = classField.value;
+        const enteredNumber = numberField.value;
+        const error = document.getElementById("entryError");
+        if (!studentClasses.includes(className) || !/^[0-9]{1,2}$/.test(enteredNumber) ||
+            Number(enteredNumber) < 1 || !/^[0-9]{4}$/.test(codeField.value)) {
+          error.textContent = "Em hãy chọn lớp, nhập số thứ tự từ 1 đến 99 và đủ 4 chữ số cuối.";
+          error.hidden = false;
+          return;
+        }
+        codeField.value = "";
+        const studentNumber = enteredNumber.padStart(2, "0");
+        student = { className, studentNumber };
+        activeStorageKey = `${STORAGE_KEY}:${className}:${studentNumber}`;
+        state = loadState(activeStorageKey);
+        applyConfigOverrides();
+        applyTheme();
+        applyFontSize();
+        navigate("home");
+      });
+    }
+
+    function changeStudent() {
+      student = null;
+      practiceSession = null;
+      lastResult = null;
+      resultReviewFilter = "all";
+      practiceFilter = { chuong: "all", bai: "all", mucDo: "all", phan: "all", soCau: "all" };
+      activeStorageKey = STORAGE_KEY;
+      state = loadState(activeStorageKey);
+      applyConfigOverrides();
+      applyTheme();
+      applyFontSize();
+      navigate("home");
+    }
+
     function renderHome(app) {
       const wrongCount = Object.keys(state.wrongBank).length;
 
@@ -1739,13 +1810,12 @@
       app.innerHTML = `
         <section class="card hero">
           <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
-          <p>Công nghệ 12 · 28 câu · ${esc(CONFIG.THOI_GIAN_PHUT)} phút</p>
+          <p>Lớp ${esc(student.className)} · STT ${esc(student.studentNumber)}</p>
           <div class="home-actions">
-            ${CONFIG.ASSIGNMENT_WEB_APP_URL ? `<a class="btn" href="${esc(CONFIG.ASSIGNMENT_WEB_APP_URL)}">Làm bài ghi điểm</a>` : ""}
             <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
             <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : "Thi thử " + CONFIG.THOI_GIAN_PHUT + " phút"}</button>
+            <button type="button" class="btn" id="btnChangeStudent">Đổi học sinh</button>
           </div>
-          ${CONFIG.ASSIGNMENT_WEB_APP_URL ? "" : "<p>Điểm thi thử được lưu trên thiết bị này.</p>"}
         </section>
 
         ${resumeHtml}
@@ -1771,6 +1841,7 @@
         </section>
       `;
 
+      document.getElementById("btnChangeStudent").addEventListener("click", changeStudent);
       document.getElementById("cardPractice").addEventListener("click", () => navigate("practice-setup"));
       document.getElementById("cardExam").addEventListener("click", startOrResumeExam);
       document.getElementById("cardWrong").addEventListener("click", () => navigate("wrong"));
@@ -2184,6 +2255,7 @@
     }
 
     function startOrResumeExam() {
+      if (!student) { navigate("home"); return; }
       if (!state.activeExam) {
         state.activeExam = buildMatrixExam();
         saveState();
@@ -2452,8 +2524,8 @@
       state.examHistory = state.examHistory.slice(0, 20);
       if (!Array.isArray(state.scoreRecords)) state.scoreRecords = [];
       state.scoreRecords.unshift({
-        name: state.profile.name || "Học sinh (Chưa nhập tên)",
-        className: state.profile.className || "—",
+        studentNumber: student ? student.studentNumber : "",
+        className: student ? student.className : "",
         date: lastResult.date,
         score: totalScore,
         p1: lastResult.scoreP1,
@@ -2542,7 +2614,7 @@
           <div class="row-between mb-8">
             <div>
               <h1 style="margin:0;font-size:1.35rem">🏆 Kết quả thi thử cuối kì I</h1>
-              <div class="text-muted">${esc(state.profile.name || "Học sinh")} ${state.profile.className ? "· Lớp " + esc(state.profile.className) : ""} · ${esc(r.date)}</div>
+              <div class="text-muted">${student ? `Lớp ${esc(student.className)} · STT ${esc(student.studentNumber)}` : "Bài mô phỏng"} · ${esc(r.date)}</div>
             </div>
             <div class="row-gap no-print">
               <button type="button" class="btn btn-ocean btn-sm" id="btnShareRes">📤 Chia sẻ cho thầy/cô</button>
@@ -2562,7 +2634,6 @@
               <span class="pill ${r.totalScore >= 8 ? "pill-forest" : r.totalScore >= 5 ? "pill-ocean" : "pill-danger"}">${r.totalScore >= 9 ? "🌟 Xuất sắc" : r.totalScore >= 8 ? "✅ Giỏi" : r.totalScore >= 6.5 ? "👍 Khá" : r.totalScore >= 5 ? "📘 Đạt yêu cầu" : "📌 Cần ôn thêm"}</span>
               <div style="margin-top:6px;font-weight:700">Đã tự động ghi nhận điểm vào lịch sử & bảng điểm trên máy</div>
               <div class="text-muted">Phần I: ${r.scoreP1.toFixed(2)}/6,00 · Phần II: ${r.scoreP2.toFixed(2)}/4,00 · Thời gian: ${esc(formatTime(r.durationSec))}</div>
-              ${CONFIG.GOOGLE_FORM_URL ? `<div class="mt-12 no-print"><a class="btn btn-primary btn-sm" href="${esc(CONFIG.GOOGLE_FORM_URL)}" target="_blank" rel="noopener noreferrer">📩 Gửi điểm lên biểu mẫu của thầy/cô</a></div>` : ""}
             </div>
           </div>
 
@@ -2620,7 +2691,7 @@
         const weakTxt = r.weakUnits.map(w => `Bài ${w.bai} (${w.pct}%)`).join(", ");
         const shareText =
           `KẾT QUẢ THI THỬ CÔNG NGHỆ 12 (CUỐI KÌ I)\n` +
-          `- Học sinh: ${state.profile.name || "(Chưa nhập)"} | Lớp: ${state.profile.className || "(Chưa nhập)"}\n` +
+          (student ? `- Lớp: ${student.className} | STT: ${student.studentNumber}\n` : "") +
           `- Điểm: ${r.totalScore.toFixed(2)}/10 (Phần I: ${r.scoreP1.toFixed(2)}/6; Phần II: ${r.scoreP2.toFixed(2)}/4)\n` +
           `- Thời gian làm: ${formatTime(r.durationSec)}\n` +
           `- Nội dung cần ôn thêm: ${weakTxt}`;
@@ -2752,12 +2823,12 @@
         : `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Họ và tên</th><th>Lớp</th><th>Tổng điểm</th><th>Phần I</th><th>Phần II</th><th>Thời lượng</th><th>Thời điểm nộp</th></tr></thead>
+              <thead><tr><th>STT trong lớp</th><th>Lớp</th><th>Tổng điểm</th><th>Phần I</th><th>Phần II</th><th>Thời lượng</th><th>Thời điểm nộp</th></tr></thead>
               <tbody>
                 ${records.map(h => `
                   <tr>
-                    <td><strong>${esc(h.name || state.profile.name || "Học sinh")}</strong></td>
-                    <td>${esc(h.className || state.profile.className || "—")}</td>
+                    <td><strong>${esc(h.studentNumber || "—")}</strong></td>
+                    <td>${esc(h.className || "—")}</td>
                     <td><strong style="color:var(--forest)">${h.score.toFixed(2)}</strong></td>
                     <td>${h.p1.toFixed(2)}</td>
                     <td>${h.p2.toFixed(2)}</td>
@@ -2826,7 +2897,6 @@
           <div class="row-between mb-8">
             <h1 style="margin:0;font-size:1.25rem">🔧 Chế độ kiểm tra ngân hàng (Giáo viên)</h1>
             <div class="row-gap">
-              <a class="btn btn-outline btn-sm" href="https://docs.google.com/spreadsheets/d/1IlBIWfGgl9aji76LntH2-1izDxX5XnXaqcMKCQu4ykA/edit">Bảng điểm giáo viên</a>
               <button type="button" class="btn btn-outline btn-sm" id="btnDbgHome">Về trang học sinh</button>
             </div>
           </div>
@@ -2868,10 +2938,6 @@
                 <option value="tung-y" ${CONFIG.CHAM_DUNG_SAI === "tung-y" ? "selected" : ""}>Từng ý (0,25 điểm mỗi ý)</option>
               </select>
             </div>
-            <div style="grid-column: 1 / -1">
-              <label class="field-label" for="cfgFormUrl">Link Google Form nhận điểm (tùy chọn, để trống nếu chỉ lưu trên máy)</label>
-              <input type="text" id="cfgFormUrl" placeholder="https://docs.google.com/forms/d/e/..." value="${esc(CONFIG.GOOGLE_FORM_URL || "")}">
-            </div>
           </div>
           <div class="row-gap mt-12">
             <button type="button" class="btn btn-primary btn-sm" id="btnSaveCfg">💾 Áp dụng cấu hình</button>
@@ -2907,8 +2973,7 @@
           GIAO_VIEN: document.getElementById("cfgGV").value.trim() || CONFIG.GIAO_VIEN,
           TRUONG: document.getElementById("cfgTruong").value.trim() || CONFIG.TRUONG,
           THOI_GIAN_PHUT: Number(document.getElementById("cfgTime").value) || 45,
-          CHAM_DUNG_SAI: document.getElementById("cfgMode").value,
-          GOOGLE_FORM_URL: document.getElementById("cfgFormUrl").value.trim()
+          CHAM_DUNG_SAI: document.getElementById("cfgMode").value
         };
         applyConfigOverrides();
         saveState();
