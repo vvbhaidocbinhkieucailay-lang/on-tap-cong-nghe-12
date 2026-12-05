@@ -1779,6 +1779,7 @@
             <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
             <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : "Thi thử " + CONFIG.THOI_GIAN_PHUT + " phút"}</button>
           </div>
+          ${CONFIG.ASSIGNMENT_WEB_APP_URL ? "" : "<p>Em có thể chọn Thi thử để làm bài và xem điểm trên thiết bị này.</p>"}
           <div class="hero-stats">
             <div class="hero-stat"><strong>${esc(latestExam)}</strong><span>Điểm thi gần nhất</span></div>
             <div class="hero-stat"><strong>${wrongCount}</strong><span>Câu sai cần ôn</span></div>
