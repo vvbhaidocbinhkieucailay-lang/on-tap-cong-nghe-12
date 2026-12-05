@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ôn tập Cuối kì I · Công nghệ 12 (Lâm nghiệp – Thủy sản)</title>
+  <title>Đề ôn tập số 1 · Công nghệ 12 cuối kì I</title>
   <meta name="description" content="Trang web ôn tập tương tác môn Công nghệ 12 (Lâm nghiệp – Thủy sản) cuối học kì I năm học 2026–2027, bám sát ma trận 28 câu (24 Nhiều lựa chọn + 4 Đúng–Sai).">
-  <meta property="og:title" content="Ôn tập Cuối kì I · Công nghệ 12 (Lâm nghiệp – Thủy sản)">
+  <meta property="og:title" content="Đề ôn tập số 1 · Công nghệ 12 cuối kì I">
   <meta property="og:description" content="Luyện tập theo bài, thi thử chuẩn ma trận 45 phút, tự động ôn câu sai và theo dõi tiến độ 16 đơn vị kiến thức.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%B2%3C/text%3E%3C/svg%3E">
@@ -763,7 +763,7 @@
        0. CẤU HÌNH CHUNG (Giáo viên chỉ cần sửa các thông tin trong CONFIG)
        ========================================================================= */
     const CONFIG = {
-      TEN_BAI_ON: "Ôn tập Cuối học kì I · Công nghệ 12 (Lâm nghiệp – Thủy sản)",
+      TEN_BAI_ON: "Đề ôn tập số 1",
       NAM_HOC: "2026–2027",
       GIAO_VIEN: "Tổ Công nghệ 12",
       TRUONG: "Trường THPT Đốc Binh Kiều – Cai Lậy",
@@ -1582,7 +1582,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Bang_ghi_nhan_diem_CN12_HK1.csv";
+      a.download = "Ket_qua_De_on_tap_so_1_CN12_HK1.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1721,8 +1721,8 @@
     function renderEntry(app) {
       app.innerHTML = `
         <section class="card entry-card">
-          <h1>Ôn tập cuối kì I</h1>
-          <p class="text-muted">Công nghệ 12 · Lâm nghiệp và Thủy sản</p>
+          <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
+          <p class="text-muted">Công nghệ 12 · Cuối kì I · Lâm nghiệp và Thủy sản</p>
           <form id="studentEntry">
             <div class="form-grid">
               <div>
@@ -1813,7 +1813,7 @@
           <p>Lớp ${esc(student.className)} · STT ${esc(student.studentNumber)}</p>
           <div class="home-actions">
             <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
-            <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : "Thi thử " + CONFIG.THOI_GIAN_PHUT + " phút"}</button>
+            <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : `Làm đề · ${CONFIG.THOI_GIAN_PHUT} phút`}</button>
             <button type="button" class="btn" id="btnChangeStudent">Đổi học sinh</button>
           </div>
         </section>
@@ -2328,7 +2328,7 @@
       app.innerHTML = `
         <div class="exam-bar">
           <div>
-            <strong>📝 Thi thử cuối kì I</strong>
+            <strong>${esc(CONFIG.TEN_BAI_ON)}</strong>
             <div class="text-muted">Đã hoàn thành: <strong>${exam.answeredCount}/${exam.items.length}</strong> câu</div>
           </div>
           <div class="row-gap">
@@ -2613,7 +2613,7 @@
         <div class="card">
           <div class="row-between mb-8">
             <div>
-              <h1 style="margin:0;font-size:1.35rem">🏆 Kết quả thi thử cuối kì I</h1>
+              <h1 style="margin:0;font-size:1.35rem">Kết quả · ${esc(CONFIG.TEN_BAI_ON)}</h1>
               <div class="text-muted">${student ? `Lớp ${esc(student.className)} · STT ${esc(student.studentNumber)}` : "Bài mô phỏng"} · ${esc(r.date)}</div>
             </div>
             <div class="row-gap no-print">
@@ -2690,7 +2690,7 @@
       document.getElementById("btnShareRes").addEventListener("click", () => {
         const weakTxt = r.weakUnits.map(w => `Bài ${w.bai} (${w.pct}%)`).join(", ");
         const shareText =
-          `KẾT QUẢ THI THỬ CÔNG NGHỆ 12 (CUỐI KÌ I)\n` +
+          `Kết quả ${CONFIG.TEN_BAI_ON} · Công nghệ 12 cuối kì I\n` +
           (student ? `- Lớp: ${student.className} | STT: ${student.studentNumber}\n` : "") +
           `- Điểm: ${r.totalScore.toFixed(2)}/10 (Phần I: ${r.scoreP1.toFixed(2)}/6; Phần II: ${r.scoreP2.toFixed(2)}/4)\n` +
           `- Thời gian làm: ${formatTime(r.durationSec)}\n` +
