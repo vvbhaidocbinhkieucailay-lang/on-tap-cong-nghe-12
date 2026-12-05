@@ -192,17 +192,6 @@
       background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
     .hero h1 {
       margin: 0 0 6px;
       font-size: clamp(1.35rem, 4vw, 1.85rem);
@@ -212,27 +201,6 @@
       margin: 0;
       opacity: 0.94;
       font-size: 0.96rem;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .hero-stat {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 10px;
-      text-align: center;
-    }
-    .hero-stat strong {
-      display: block;
-      font-size: 1.2rem;
-      line-height: 1.2;
-    }
-    .hero-stat span {
-      font-size: 0.78rem;
-      opacity: 0.92;
     }
 
     /* Profile Form */
@@ -1567,7 +1535,9 @@
 
     function applyConfigOverrides() {
       if (state.configOverrides && typeof state.configOverrides === "object") {
-        Object.assign(CONFIG, state.configOverrides);
+        const overrides = { ...state.configOverrides };
+        delete overrides.ASSIGNMENT_WEB_APP_URL;
+        Object.assign(CONFIG, overrides);
       }
     }
 
@@ -1749,8 +1719,6 @@
        ========================================================================= */
     function renderHome(app) {
       const wrongCount = Object.keys(state.wrongBank).length;
-      const latestExam = state.examHistory.length > 0 ? state.examHistory[0].score.toFixed(2) : "—";
-      const mastery = computeOverallMastery();
 
       let resumeHtml = "";
       if (state.activeExam) {
@@ -1770,38 +1738,17 @@
 
       app.innerHTML = `
         <section class="card hero">
-          <div class="hero-badge">🌲 Lâm nghiệp &nbsp;·&nbsp; 🐟 Thủy sản &nbsp;·&nbsp; Năm học ${esc(CONFIG.NAM_HOC)}</div>
           <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
-          <p>Bám sát chuẩn ma trận 28 câu (24 Nhiều lựa chọn + 4 Đúng–Sai) · Bối cảnh thực tiễn ${esc(CONFIG.DIA_PHUONG)}.</p>
+          <p>Công nghệ 12 · 28 câu · ${esc(CONFIG.THOI_GIAN_PHUT)} phút</p>
           <div class="home-actions">
-            <button type="button" class="btn" id="cardAssigned">Làm bài ghi điểm</button>
-            <a class="btn" href="https://docs.google.com/spreadsheets/d/1IlBIWfGgl9aji76LntH2-1izDxX5XnXaqcMKCQu4ykA/edit">Lịch sử làm bài (giáo viên)</a>
+            ${CONFIG.ASSIGNMENT_WEB_APP_URL ? `<a class="btn" href="${esc(CONFIG.ASSIGNMENT_WEB_APP_URL)}">Làm bài ghi điểm</a>` : ""}
             <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
             <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : "Thi thử " + CONFIG.THOI_GIAN_PHUT + " phút"}</button>
           </div>
-          ${CONFIG.ASSIGNMENT_WEB_APP_URL ? "" : "<p>Em có thể chọn Thi thử để làm bài và xem điểm trên thiết bị này.</p>"}
-          <div class="hero-stats">
-            <div class="hero-stat"><strong>${esc(latestExam)}</strong><span>Điểm thi gần nhất</span></div>
-            <div class="hero-stat"><strong>${wrongCount}</strong><span>Câu sai cần ôn</span></div>
-            <div class="hero-stat"><strong>${mastery}%</strong><span>Tỉ lệ nắm vững</span></div>
-          </div>
+          ${CONFIG.ASSIGNMENT_WEB_APP_URL ? "" : "<p>Điểm thi thử được lưu trên thiết bị này.</p>"}
         </section>
 
         ${resumeHtml}
-
-        <section class="card">
-          <div class="form-grid">
-            <div>
-              <label class="field-label" for="inpName">Họ và tên (tùy chọn, lưu trên máy)</label>
-              <input type="text" id="inpName" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(state.profile.name)}">
-            </div>
-            <div>
-              <label class="field-label" for="inpClass">Lớp</label>
-              <input type="text" id="inpClass" placeholder="Ví dụ: 12A1" value="${esc(state.profile.className)}">
-            </div>
-            <button type="button" class="btn btn-primary" id="btnSaveProfile">💾 Lưu thông tin</button>
-          </div>
-        </section>
 
         <section class="menu-grid" aria-label="Các chế độ ôn tập">
           <button type="button" class="menu-card" id="cardWrong">
@@ -1810,7 +1757,7 @@
               <span class="pill pill-danger">${wrongCount} câu đang chờ</span>
             </div>
             <h2>Ôn lại câu sai</h2>
-            <p>Tự động gom câu từng làm sai từ luyện tập và thi thử. Làm đúng 2 lần liên tiếp sẽ xóa khỏi danh sách.</p>
+            <p>Xem lại những câu em đã làm sai.</p>
           </button>
 
           <button type="button" class="menu-card" id="cardProgress">
@@ -1819,26 +1766,11 @@
               <span class="pill pill-violet">5 chương · 16 bài</span>
             </div>
             <h2>Tiến độ của em</h2>
-            <p>Theo dõi tỉ lệ nắm vững từng đơn vị kiến thức, lịch sử thi thử và quản lí dữ liệu lưu trên máy.</p>
+            <p>Xem điểm và lịch sử thi thử trên thiết bị này.</p>
           </button>
         </section>
       `;
 
-      const syncProfile = () => {
-        state.profile.name = document.getElementById("inpName").value.trim();
-        state.profile.className = document.getElementById("inpClass").value.trim();
-        saveState();
-      };
-      document.getElementById("inpName").addEventListener("input", syncProfile);
-      document.getElementById("inpClass").addEventListener("input", syncProfile);
-      document.getElementById("btnSaveProfile").addEventListener("click", () => {
-        syncProfile();
-        showToast("✅ Đã lưu thông tin học sinh trên máy này.");
-      });
-      document.getElementById("cardAssigned").onclick = () => {
-        if (CONFIG.ASSIGNMENT_WEB_APP_URL) location.assign(CONFIG.ASSIGNMENT_WEB_APP_URL);
-        else showToast("Thầy chưa mở bài ghi điểm. Em có thể chọn Ôn tập tự do.");
-      };
       document.getElementById("cardPractice").addEventListener("click", () => navigate("practice-setup"));
       document.getElementById("cardExam").addEventListener("click", startOrResumeExam);
       document.getElementById("cardWrong").addEventListener("click", () => navigate("wrong"));
@@ -2893,7 +2825,10 @@
         <div class="card">
           <div class="row-between mb-8">
             <h1 style="margin:0;font-size:1.25rem">🔧 Chế độ kiểm tra ngân hàng (Giáo viên)</h1>
-            <button type="button" class="btn btn-outline btn-sm" id="btnDbgHome">← Về giao diện học sinh</button>
+            <div class="row-gap">
+              <a class="btn btn-outline btn-sm" href="https://docs.google.com/spreadsheets/d/1IlBIWfGgl9aji76LntH2-1izDxX5XnXaqcMKCQu4ykA/edit">Bảng điểm giáo viên</a>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDbgHome">Về trang học sinh</button>
+            </div>
           </div>
           <div class="feedback ${v.ok ? "ok" : "err"}">
             <div class="feedback-head">${v.ok ? "✅ Hợp lệ 100% theo ma trận chuẩn (24 + 4 ô)" : "❌ Phát hiện lỗi cấu trúc ngân hàng"}</div>
@@ -2973,8 +2908,7 @@
           TRUONG: document.getElementById("cfgTruong").value.trim() || CONFIG.TRUONG,
           THOI_GIAN_PHUT: Number(document.getElementById("cfgTime").value) || 45,
           CHAM_DUNG_SAI: document.getElementById("cfgMode").value,
-          ASSIGNMENT_WEB_APP_URL: "",
-      GOOGLE_FORM_URL: document.getElementById("cfgFormUrl").value.trim()
+          GOOGLE_FORM_URL: document.getElementById("cfgFormUrl").value.trim()
         };
         applyConfigOverrides();
         saveState();
