@@ -11,18 +11,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%B2%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f3f7f6;
+      --bg: #f4faf7;
       --surface: #ffffff;
-      --surface-2: #edf5f3;
-      --text: #10242c;
-      --muted: #4b616b;
-      --border: #d4e3e0;
-      --forest: #057a55;
-      --forest-dark: #045f42;
+      --surface-2: #edf6f6;
+      --text: #122738;
+      --muted: #446071;
+      --border: #cbdde2;
+      --forest: #087858;
+      --forest-dark: #056348;
       --forest-soft: #e6f6ef;
-      --ocean: #0277bd;
-      --ocean-dark: #01579b;
-      --ocean-soft: #e6f4fb;
+      --ocean: #1959a8;
+      --ocean-dark: #174982;
+      --ocean-soft: #e8f1ff;
       --amber: #b45309;
       --amber-soft: #fef3c7;
       --violet: #6d28d9;
@@ -30,24 +30,29 @@
       --danger: #be123c;
       --danger-soft: #ffe4e6;
       --shadow: 0 6px 20px rgba(16, 36, 44, 0.07);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --hero-gradient: radial-gradient(ellipse at 88% 92%, #2462a8 0%, transparent 58%),
+        linear-gradient(145deg, #063e39 0%, #0d4c5b 56%, #153f70 100%);
+      --button-text: #fff;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     }
 
     [data-theme="dark"] {
-      --bg: #0c171d;
-      --surface: #13232c;
-      --surface-2: #1b313d;
+      color-scheme: dark;
+      --button-text: #091b25;
+      --bg: #091821;
+      --surface: #122732;
+      --surface-2: #193440;
       --text: #eef6f8;
       --muted: #a6bdc8;
-      --border: #274250;
-      --forest: #10b981;
-      --forest-dark: #059669;
+      --border: #335362;
+      --forest: #66dfb2;
+      --forest-dark: #90edcb;
       --forest-soft: #0d332a;
-      --ocean: #38bdf8;
-      --ocean-dark: #0284c7;
-      --ocean-soft: #0e2e42;
+      --ocean: #8cc3ff;
+      --ocean-dark: #aed4ff;
+      --ocean-soft: #1a3752;
       --amber: #fbbf24;
       --amber-soft: #3b2a0c;
       --violet: #a78bfa;
@@ -59,10 +64,13 @@
 
     * { box-sizing: border-box; }
     html { font-size: 16px; scroll-behavior: smooth; }
+    :focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
     body {
       margin: 0;
       font-family: var(--font);
-      background: var(--bg);
+      background: radial-gradient(ellipse at 3% 0%, var(--forest-soft), transparent 50%),
+        radial-gradient(ellipse at 100% 10%, var(--ocean-soft), transparent 52%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
@@ -86,7 +94,6 @@
       z-index: 40;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
     }
     .topbar-inner {
       max-width: 980px;
@@ -160,7 +167,7 @@
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
-      padding: 18px 14px 36px;
+      padding: clamp(18px, 4.5vw, 42px) 16px 36px;
       flex: 1;
     }
 
@@ -175,7 +182,8 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 42%, #0369a1 100%);
+      background: var(--hero-gradient);
+      padding: clamp(20px, 4vw, 32px);
       color: #ffffff;
       border: none;
       position: relative;
@@ -194,7 +202,7 @@
     }
     .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-size: clamp(1.5rem, 4vw, 2.15rem);
       line-height: 1.25;
     }
     .hero p {
@@ -203,16 +211,63 @@
       font-size: 0.96rem;
     }
 
-    .entry-card { max-width: 700px; margin: 0 auto; }
-    .entry-error { color: var(--danger); margin-bottom: 0; }
-    .form-grid {
+    .entry-card {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 26px;
     }
-    @media (min-width: 600px) {
-      .form-grid { grid-template-columns: 1fr 1fr 1.4fr; align-items: end; }
+    @media (min-width: 760px) {
+      .entry-card { grid-template-columns: 1fr 1.14fr; }
     }
+    .entry-intro {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--hero-gradient);
+      color: #fff;
+      padding: clamp(22px, 5vw, 44px);
+    }
+    .entry-intro::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto -90px -105px auto;
+      width: 280px;
+      height: 280px;
+      border: 1px solid #b8f2eb38;
+      border-radius: 50%;
+      box-shadow: 0 0 0 29px #b8f2eb16, 0 0 0 58px #b8f2eb10;
+    }
+    .entry-subject {
+      margin: 0 0 12px;
+      color: #c4f4e7;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .entry-intro h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-size: clamp(1.85rem, 6vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+    .entry-meta {
+      margin: 24px 0 0;
+      color: #e4f5ff;
+      font-size: .9rem;
+    }
+    .entry-form-panel { padding: clamp(20px, 5vw, 38px); }
+    .entry-form-panel h2 { margin: 0 0 18px; font-size: 1.22rem; }
+    .entry-form-panel .field-label { font-size: .94rem; color: var(--text); }
+    .entry-form-panel :is(input, select) { min-height: 49px; }
+    .entry-form-panel .btn { width: 100%; min-height: 49px; margin-top: 18px; }
+    .entry-note { margin: 12px 0 0; }
+    .entry-error { color: var(--danger); margin-bottom: 0; }
+    .form-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); gap: 14px 12px; }
+    .entry-pin { grid-column: 1 / -1; }
     label.field-label {
       display: block;
       font-size: 0.86rem;
@@ -256,9 +311,9 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--forest); color: #ffffff; }
+    .btn-primary { background: var(--forest); color: var(--button-text); }
     .btn-primary:hover:not(:disabled) { background: var(--forest-dark); }
-    .btn-ocean { background: var(--ocean); color: #ffffff; }
+    .btn-ocean { background: var(--ocean); color: var(--button-text); }
     .btn-ocean:hover:not(:disabled) { background: var(--ocean-dark); }
     .btn-amber { background: var(--amber); color: #ffffff; }
     .btn-danger { background: var(--danger); color: #ffffff; }
@@ -271,8 +326,11 @@
     .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.88rem; }
 
     .home-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; position: relative; }
-    .home-actions .btn { background: white; color: #075340; }
-    .home-actions #cardExam { background: #e0f2fe; color: #075985; }
+    .home-actions .btn { background: #e5f4fa; color: #153f56; }
+    .home-actions #cardExam { background: #c1f46e; color: #15332a; }
+    .home-actions #cardExam:hover { background: #d8fa9c; }
+    .home-actions #btnChangeStudent { background: transparent; color: #fff; border-color: #ffffff70; }
+    .home-actions .btn:focus-visible { outline-color: #fff; }
     /* Menu Grid */
     .menu-grid {
       display: grid;
@@ -298,6 +356,8 @@
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .menu-card:hover { transform: translateY(-2px); border-color: var(--ocean); }
+    #cardWrong { background: linear-gradient(135deg, var(--amber-soft), var(--surface) 64%); }
+    #cardProgress { background: linear-gradient(135deg, var(--ocean-soft), var(--surface) 64%); }
     .menu-card-head {
       display: flex;
       align-items: center;
@@ -418,8 +478,8 @@
       flex-shrink: 0;
       font-size: 0.9rem;
     }
-    .opt-btn.selected .opt-badge { background: var(--ocean); color: #fff; }
-    .opt-btn.correct .opt-badge { background: var(--forest); color: #fff; }
+    .opt-btn.selected .opt-badge { background: var(--ocean); color: var(--button-text); }
+    .opt-btn.correct .opt-badge { background: var(--forest); color: var(--button-text); }
     .opt-btn.wrong .opt-badge { background: var(--danger); color: #fff; }
 
     /* True/False Rows */
@@ -484,7 +544,9 @@
       gap: 10px;
       padding: 12px 16px;
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ocean);
+      box-shadow: var(--shadow);
       border-radius: var(--radius);
       margin-bottom: 14px;
     }
@@ -516,7 +578,7 @@
       cursor: pointer;
       position: relative;
     }
-    .nav-cell.current { border-color: var(--ocean); box-shadow: 0 0 0 2px var(--ocean-soft); }
+    .nav-cell.current { border-color: var(--ocean); box-shadow: 0 0 0 1px var(--ocean); }
     .nav-cell.answered { background: var(--forest-soft); border-color: var(--forest); color: var(--forest); }
     .nav-cell.flagged::after {
       content: "🚩";
@@ -709,6 +771,15 @@
     @media (max-width: 480px) {
       .hide-xs { display: none; }
       .btn-sm { min-height: 44px; }
+      .topbar-inner { padding-inline: 9px; }
+      .brand { gap: 6px; padding-inline: 2px; }
+      .brand-icon { width: 30px; height: 30px; }
+      .brand-sub { display: none; }
+      .top-actions { gap: 3px; }
+      .icon-btn { padding-inline: 4px; }
+      .entry-intro h1 { max-width: 18ch; }
+      .entry-meta { margin-top: 14px; }
+      .home-actions #cardExam { flex-basis: 100%; }
     }
 
     /* Print */
@@ -770,7 +841,6 @@
       BO_SGK: "Kết nối tri thức với cuộc sống",
       DIA_PHUONG: "Đồng Tháp – khu vực Cai Lậy, Đồng bằng sông Cửu Long",
       THOI_GIAN_PHUT: 45,
-      NGUON_MA_TRAN: "Ma trận đề kiểm tra cuối kì I, kèm Công văn số 471/SGDĐT-GDPT",
       CHAM_DUNG_SAI: "bac-thang", // "bac-thang" (0.10/0.25/0.50/1.00) hoặc "tung-y" (0.25 mỗi ý)
       GITHUB_USER: "vvbhaidocbinhkieucailay-lang",
       GITHUB_REPO: "on-tap-cong-nghe-12"
@@ -1710,8 +1780,7 @@
       const f = document.getElementById("footerInfo");
       f.innerHTML =
         `<div><strong>${esc(CONFIG.GIAO_VIEN)}</strong> · ${esc(CONFIG.TRUONG)} · SGK ${esc(CONFIG.BO_SGK)}</div>` +
-        `<div>${esc(CONFIG.NGUON_MA_TRAN)}</div>` +
-        `<div>Điểm và tiến độ lưu trên trình duyệt này. Sau khi thi, em có thể chia sẻ kết quả cho thầy/cô.</div>`;
+        `<div>Điểm và tiến độ lưu trên thiết bị này.</div>`;
 
     }
 
@@ -1720,31 +1789,37 @@
        ========================================================================= */
     function renderEntry(app) {
       app.innerHTML = `
-        <section class="card entry-card">
-          <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
-          <p class="text-muted">Công nghệ 12 · Cuối kì I · Lâm nghiệp và Thủy sản</p>
-          <form id="studentEntry">
-            <div class="form-grid">
-              <div>
-                <label class="field-label" for="entryClass">Lớp</label>
-                <select id="entryClass" required>
-                  <option value="">Chọn lớp</option>
-                  ${studentClasses.map(lop => `<option value="${lop}">${lop}</option>`).join("")}
-                </select>
+        <section class="card entry-card" aria-labelledby="entryTitle">
+          <div class="entry-intro">
+            <p class="entry-subject">Công nghệ 12 · Cuối kì I</p>
+            <h1 id="entryTitle">${esc(CONFIG.TEN_BAI_ON)}</h1>
+            <p class="entry-meta">28 câu · ${esc(CONFIG.THOI_GIAN_PHUT)} phút</p>
+          </div>
+          <div class="entry-form-panel">
+            <h2>Thông tin học sinh</h2>
+            <form id="studentEntry">
+              <div class="form-grid">
+                <div>
+                  <label class="field-label" for="entryClass">Lớp</label>
+                  <select id="entryClass" required>
+                    <option value="">Chọn lớp</option>
+                    ${studentClasses.map(lop => `<option value="${lop}">${lop}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="entryNumber">Số thứ tự trong lớp</label>
+                  <input id="entryNumber" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Ví dụ 07" autocomplete="off" required>
+                </div>
+                <div class="entry-pin">
+                  <label class="field-label" for="entryCode">4 số cuối căn cước công dân</label>
+                  <input id="entryCode" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off" aria-describedby="entryNote" required>
+                </div>
               </div>
-              <div>
-                <label class="field-label" for="entryNumber">Số thứ tự trong lớp</label>
-                <input id="entryNumber" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Ví dụ 07" autocomplete="off" required>
-              </div>
-              <div>
-                <label class="field-label" for="entryCode">4 số cuối căn cước công dân</label>
-                <input id="entryCode" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
-              </div>
-            </div>
-            <p id="entryError" role="alert" class="entry-error" hidden></p>
-            <button type="submit" class="btn btn-primary mt-12">Vào ôn tập</button>
-          </form>
-          <p class="text-muted mt-12">Điểm lưu trên thiết bị này. Trang chỉ kiểm tra định dạng và không lưu số căn cước.</p>
+              <p id="entryError" role="alert" class="entry-error" hidden></p>
+              <button type="submit" class="btn btn-primary">Vào ôn tập</button>
+            </form>
+            <p class="text-muted entry-note" id="entryNote">Trang chỉ kiểm tra định dạng và không lưu 4 số đã nhập.</p>
+          </div>
         </section>
       `;
 
@@ -1812,8 +1887,8 @@
           <h1>${esc(CONFIG.TEN_BAI_ON)}</h1>
           <p>Lớp ${esc(student.className)} · STT ${esc(student.studentNumber)}</p>
           <div class="home-actions">
-            <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
             <button type="button" class="btn" id="cardExam">${state.activeExam ? "Làm tiếp bài thi" : `Làm đề · ${CONFIG.THOI_GIAN_PHUT} phút`}</button>
+            <button type="button" class="btn" id="cardPractice">Ôn tập tự do</button>
             <button type="button" class="btn" id="btnChangeStudent">Đổi học sinh</button>
           </div>
         </section>
@@ -1833,7 +1908,6 @@
           <button type="button" class="menu-card" id="cardProgress">
             <div class="menu-card-head">
               <span class="menu-emoji" style="background:var(--violet-soft)">📊</span>
-              <span class="pill pill-violet">5 chương · 16 bài</span>
             </div>
             <h2>Tiến độ của em</h2>
             <p>Xem điểm và lịch sử thi thử trên thiết bị này.</p>
